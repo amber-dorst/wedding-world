@@ -31,15 +31,18 @@ Deploy: `supabase db push` (creates `designer_usage`), then `supabase functions 
 
 ## Model and cost
 
-- Model: `claude-opus-5-5`, effort `low`, structured outputs, at most 4,000 output tokens,
+- Model: `claude-sonnet-5-5`, effort `low`, structured outputs, at most 4,000 output tokens,
   10 s timeout with one retry. Server-side refusal fallbacks are on (`fallbacks: "default"`),
   so a safety decline is re-run on Anthropic's recommended fallback model.
-- Price (Nov 2026 list): $4 per million input tokens, $20 per million output tokens. A call
-  sends roughly 1,000 to 1,500 input tokens and returns a few hundred, plus thinking, so
-  expect roughly $0.01 to $0.04 per couple. At the default cap of 300 calls a day the worst
-  case is about $12 a day. Measure real usage in `designer_usage` before raising the cap.
-- A cheaper model (`claude-haiku-5-5` at $0.10 / $0.50) may well be good enough for this job;
-  that is a founder decision after an eval, not a default.
+- Price (Dec 2026 list): $2 per million input tokens, $10 per million output tokens. Measured
+  in the model test (`npm run eval:designer`, 20 made-up couples, Dec 2026): about $0.004 per
+  couple, so about $1.30 a day at the default cap of 300 calls. Measure real usage in
+  `designer_usage` before raising the cap.
+- Why Sonnet: in that test Haiku 5.5, Sonnet 5.5 and Opus 5.5 all returned 20/20 valid answers
+  and mostly chose the same places. Sonnet's slowest answer took 3.5 s, against 9.6 s for Opus,
+  which is close to the timeout. Haiku was about 20x cheaper but wrote 5 reasons over the
+  30-word limit, against 1 for Sonnet, and has no refusal fallback. The founder chose Sonnet
+  after reading the blind report.
 
 ## Privacy
 

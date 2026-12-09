@@ -8,7 +8,7 @@ import Anthropic from 'npm:@anthropic-ai/sdk'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { SYSTEM, designerSchema, userContent } from './prompt.ts'
 
-const MODEL = 'claude-opus-5-5'
+const MODEL = 'claude-sonnet-5-5'
 const MAX_BODY = 8_000
 const ID = /^[a-z0-9-]{1,40}$/
 

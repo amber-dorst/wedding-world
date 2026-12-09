@@ -70,7 +70,7 @@ Each entry: the decision, why, and whether the founder has confirmed it.
 40. **Off by default, twice**: the app needs `VITE_DESIGNER=on` and the function needs `DESIGNER_ENABLED=on`. With either off, or on any failure or a 12 s timeout, the scripted engine's places stay. *Default.*
 41. **Spend guard**: a hard daily cap on calls across all couples (`DESIGNER_DAILY_LIMIT`, default 300), counted in Postgres and failing closed; one call per distinct request per page load; 8 KB request limit; 4,000 output tokens. *Default.*
 42. **Minimum data and no content logging** (see docs/DESIGNER.md). *Default.*
-43. **Model: `claude-opus-5-5`, effort low, with server-side refusal fallbacks.** **Huge decision** (model and cost): see docs/DESIGNER.md for the cost estimate and the cheaper option.
+43. **Model: `claude-sonnet-5-5`, effort low, with server-side refusal fallbacks.** *Founder decision, Dec 2026*, after a blind test of Haiku, Sonnet and Opus on 20 made-up couples. All three returned 20/20 valid answers. Sonnet matched Opus's choices at half the cost (about $0.004 per couple) without Opus's 9.6 s slowest answer; see docs/DESIGNER.md. (Was `claude-opus-5-5`.)
 44. **Edge Functions are type-checked in CI** against the real SDK types through a small Deno shim (`supabase/functions/_types`). *Default.*
 
 ## Slice 9: polish

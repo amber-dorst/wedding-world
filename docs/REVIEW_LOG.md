@@ -18,9 +18,9 @@ Things for the founder to look at. Tick them off when reviewed.
 
 ## Slice 8 (designer): for the founder
 
-- **Huge decision: AI model and cost.** Default `claude-opus-5-5` at effort low, roughly $0.01 to $0.04 per couple, capped at 300 calls a day (about $12/day worst case). Consider an eval against `claude-haiku-5-5` before launch. Needs an Anthropic API key set as a function secret.
+- **Decided: AI model and cost.** `claude-sonnet-5-5` at effort low, chosen after the model test (about $0.004 per couple, about $1.30/day at the 300-call cap). Needs an Anthropic API key set as a function secret.
 - **Huge decision: sending couples' stories to a model provider.** Only the motif text (280 characters) and non-identifying choices are sent; no names, ages, years or money. Needs a line in the privacy policy, and a check of the provider's retention terms.
-- The designer has not been run against the live API from here (no key, no spend). First run: deploy, set `DESIGNER_ENABLED=on` with a low cap, try a few sessions, read `designer_usage`.
+- The prompt and schema were tested against the live API in the model test (60 calls, all valid), but the deployed function has not run yet. First run: deploy, set `DESIGNER_ENABLED=on` with a low cap, try a few sessions, read `designer_usage`.
 
 ## Slice 9 (polish): for the founder
 
