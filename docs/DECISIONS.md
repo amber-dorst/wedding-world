@@ -53,3 +53,13 @@ Each entry: the decision, why, and whether the founder has confirmed it.
 29. **On first sign-in, boards made on the device move into the account** and are removed from the device only after the account has stored them. *Default.*
 30. **Row-level security on `boards`**: each account sees and changes only its own rows; anon can do nothing; size limits on the JSON. Account deletion runs in an Edge Function so the service-role key never reaches the browser, and boards go with the account (`on delete cascade`). *Default.*
 31. **Couples can download everything as JSON and delete a board, all boards, or the account**, with a second tap to confirm each delete. *Default.*
+
+## Slice 7: the planning canvas
+
+32. **Twelve elements from the PRD, with couple-inclusive names**: "Outfit one" and "Outfit two" instead of "The dress" and "Partner's look", with a hint to rename them (the dress, the suit, the jumpsuit). Music starts hidden for intimate weddings. *Default.*
+33. **Each element's starting cost comes from the board's estimate**, split by line (outfits 50/35/15 across outfit one, outfit two and accessories; travel goes with Stay; rings start at $900). The plan total can differ from the board range because it adds rings and music. *Default.*
+34. **Lead times are per element (decide-by and book-by, in months), editable on each card.** Without an exact day, dates work back from the 15th of the Plan A month. A date that has passed shows the element's "rush" advice. *Default.*
+35. **Costs roll up as estimated / committed / paid.** Estimated uses the real price where there is one; committed counts booked and done. A running number, not a budgeting tool (PRD). *Default.*
+36. **Calendar export is a downloaded .ics file** with all-day events, not a subscribed feed. A revocable private feed URL (PRD, later) needs a server. *Default.*
+37. **The run of show merges the board's day (worked back from the light) with each element's day-of details**, printable for whoever is coordinating. *Default.*
+38. **The plan is saved with the board** (`plan` column / field) and revived through its own validator; vendor links are kept only if they are http(s). *Default.*

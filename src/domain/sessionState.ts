@@ -23,6 +23,7 @@ export type SessionAction =
   /** Open a saved board: it lands finished, on the board screen. */
   | { type: 'load'; boardId: string; answers: Answers; plan?: unknown }
   | { type: 'saved'; boardId: string }
+  | { type: 'plan'; plan: unknown }
 
 export const initialSession: SessionState = { version: 1, stepIndex: 0, answers: {}, finished: false }
 
@@ -48,6 +49,8 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
       return initialSession
     case 'load':
       return { version: 1, stepIndex: STEPS.length - 1, answers: action.answers, finished: true, boardId: action.boardId, plan: action.plan }
+    case 'plan':
+      return { ...state, plan: action.plan }
     case 'saved':
       return state.boardId === action.boardId ? state : { ...state, boardId: action.boardId }
   }

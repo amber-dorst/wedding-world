@@ -8,6 +8,9 @@ import { useAutosave } from './data/useAutosave'
 import { useStore } from './data/useStore'
 import { decodeShare } from './domain/share'
 import { navigate, useRoute } from './router'
+import { ElementScreen } from './plan/ElementScreen'
+import { PlanScreen, type PlanView } from './plan/PlanScreen'
+import { usePlan } from './plan/usePlan'
 import { SessionScreen } from './session/SessionScreen'
 import { stepRenderers } from './session/steps'
 import { useSession } from './session/useSession'
@@ -25,6 +28,7 @@ export default function App({ backend: given }: Props) {
   const [loading, setLoading] = useState(() => !given && cloudConfig() !== undefined)
   const store = useStore(backend, loading)
   const saveStatus = useAutosave(state, dispatch, store)
+  const [plan, applyPlan] = usePlan(state, dispatch)
   const started = state.stepIndex > 0 || Object.keys(state.answers).length > 0
 
   useEffect(() => {
@@ -85,6 +89,25 @@ export default function App({ backend: given }: Props) {
     )
   }
 
+  if (route.startsWith('plan') && state.finished && state.answers.placeId) {
+    const element = /^plan\/e\/([a-z0-9-]+)$/.exec(route)?.[1]
+    if (element) {
+      return <ElementScreen plan={plan} answers={state.answers} id={element} apply={applyPlan} onBack={() => navigate('plan')} />
+    }
+    const view: PlanView = route === 'plan/timeline' ? 'timeline' : route === 'plan/day' ? 'day' : 'elements'
+    return (
+      <PlanScreen
+        plan={plan}
+        answers={state.answers}
+        apply={applyPlan}
+        view={view}
+        onView={(v) => navigate(v === 'elements' ? 'plan' : `plan/${v}`)}
+        onOpen={(id) => navigate(`plan/e/${id}`)}
+        onBack={() => navigate('board')}
+      />
+    )
+  }
+
   if (route === 'share' && state.answers.placeId) {
     return <ShareScreen answers={state.answers} onBack={() => navigate('board')} />
   }
@@ -104,6 +127,7 @@ export default function App({ backend: given }: Props) {
           navigate('session')
         }}
         onShare={() => navigate('share')}
+        onPlan={() => navigate('plan')}
       >
         <p className="save-status" role="status">
           {saveStatus === 'saving' ? 'Saving...' : saveStatus === 'saved' ? `Saved ${where}.` : saveStatus === 'error' ? 'Not saved yet. We will try again on your next change.' : ''}
