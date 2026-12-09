@@ -12,6 +12,12 @@ describe('scene', () => {
     expect(t.light).toBe('#F6F5F2')
   })
 
+  it('keeps the boldest colour for accents, not for water or sky', () => {
+    const t = tonesFrom(palette)
+    expect(t.accent).toBe('#6B1C27')
+    expect([t.far, t.sky]).not.toContain('#6B1C27')
+  })
+
   it('draws every landscape as valid-looking SVG at the requested size', () => {
     for (const { value } of LANDSCAPES) {
       const svg = sceneSvg({ landscape: value, palette, width: 1080, height: 1080 })

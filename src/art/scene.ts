@@ -24,9 +24,21 @@ interface Tones {
 /** Orders a palette from dark to light and assigns each tone a job in the scene. */
 export function tonesFrom(palette: readonly Swatch[]): Tones {
   const hexes = palette.length ? palette.map((s) => s.hex) : ['#15191D', '#4D5B64', '#9AA6AD', '#6B1C27', '#F6F5F2']
-  const sorted = [...hexes].sort((a, b) => luminance(a) - luminance(b))
-  const pick = (i: number) => sorted[Math.min(i, sorted.length - 1)]
-  return { ground: pick(0), far: pick(1), sky: pick(2), accent: pick(3), light: pick(4) }
+  // The boldest colour is the accent (flowers, a sun, a chandelier); the rest go dark to light,
+  // so water and sky stay in natural tones and a burgundy never floods the scene.
+  const accent = hexes.length > 3 ? [...hexes].sort((a, b) => saturation(b) - saturation(a))[0] : undefined
+  const rest = [...hexes].filter((h) => h !== accent).sort((a, b) => luminance(a) - luminance(b))
+  const pick = (i: number) => rest[Math.min(i, rest.length - 1)]
+  return { ground: pick(0), far: pick(1), sky: pick(rest.length > 3 ? 2 : 1), accent: accent ?? pick(2), light: pick(rest.length - 1) }
+}
+
+/** HSL saturation, 0 to 1. */
+function saturation(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+  const max = Math.max(r, g, b)
+  const min = Math.min(r, g, b)
+  const l = (max + min) / 2
+  return max === min ? 0 : (max - min) / (1 - Math.abs(2 * l - 1))
 }
 
 function esc(value: string): string {
