@@ -1,5 +1,5 @@
-import type { Answers } from './types'
-import { travelTo, type Place, type Travel } from './places'
+import type { Answers, RegionId } from './types'
+import { flightKm, travelTo, type Place, type Travel } from './places'
 
 /** Who is coming, as counts the cost model can use. */
 export interface Party {
@@ -59,6 +59,63 @@ export interface Estimate {
   travel: Travel
 }
 
+/**
+ * Price ranges in US dollars, checked December 2026 against 2025-2026 sources. Each range is wide
+ * enough to cover the sources it names; docs/COSTS.md has the URLs and the reasoning.
+ */
+export const COSTS = {
+  /** Full day. The Knot 2026 Real Weddings Study (avg $3,000); Zola 2025-26 (avg $4,400, most $3,500-5,300); elopement photographers' full-day packages. */
+  photoFullDay: [2800, 6000],
+  /** About four hours. Thumbtack 2025 ($122-450 an hour); elopement photographers' 3-4 hour packages ($1,200-3,300). */
+  photoShort: [1200, 3200],
+  /** Zola officiant guide, Oct 2025 (avg $200-450; civil $50-500; professional $300-800); The Knot 2025 (avg $240-260). */
+  officiant: [150, 600],
+  /** Elopement bouquet and a buttonhole. Florists' elopement packages ($89-795); Zola bouquet guide ($100-350 a bouquet). */
+  flowersElopement: [150, 500],
+  /** Up to 50 guests: personal flowers and a few tables. Florists' micro-wedding packages; Thumbtack 2025. */
+  flowersSmall: [800, 2500],
+  /** Over 50 guests. The Knot 2026 Real Weddings Study (avg $2,800). */
+  flowersLarge: [2000, 4500],
+  /** Both of the couple's outfits with alterations. The Knot 2025-26 (dress avg $2,000-2,100; alterations $700-1,000); Zola 2024-25 (alterations $150-800); suits $300-600 off the rack plus $50-150 tailoring. */
+  coupleOutfits: [1000, 4000],
+  /** Each other person in the wedding party, bought. The Knot 2025 (tux rental avg $205, $150-300); children's outfits cost less. */
+  outfitPerExtra: [100, 300],
+  /** Each other person, rented or pre-loved. */
+  outfitPerExtraRented: [60, 200],
+  /** Elopement permit and marriage licence. NPS wedding permits 2025 ($100-300: Cape Hatteras $100-200, Arches $185, Sequoia $150); Minnesota licence $40-125. */
+  permits: [100, 500],
+  /** Up to 50 guests, a small venue for a few hours. Peerspace micro-wedding bookings ($600-2,700); Tagvenue 2026 ($175-400 an hour). */
+  venueSmall: [600, 3500],
+  /** Over 50 guests. The Knot 2025 and 2026 Real Weddings Studies (venue avg $12,200 and $12,900). */
+  venueLarge: [5000, 16000],
+  /** Reception dinner per guest with drinks, tax and service. The Knot 2026 (catering avg $80, $62-123); Zola 2025 (plated $65-85). */
+  dinnerPerHead: [85, 175],
+  /** Meals per person per day while away. GSA FY2026 meals and incidentals ($68 standard, up to $92); children eat less. */
+  mealsPerDay: [35, 70],
+  /** Driving, per person. IRS 2025-26 mileage rates ($0.70-0.725 a mile) for a 300-900 mile round trip, shared by a car of 2-5. */
+  drivePerPerson: [50, 125],
+} as const satisfies Record<string, readonly [number, number]>
+
+/**
+ * Round-trip economy fare per person, by distance from the home region's main airport.
+ * BTS 2025 average domestic fare $387; Kayak, Trip.com and Cheapflights US to Cancún $296-830;
+ * Hopper summer 2025 US to Europe $817, Frommers NY to Paris $897-953 (Oct 2026);
+ * Kayak US to Sydney $1,016-1,418; Cheapflights US to Tokyo $1,644.
+ */
+export const FARE_BANDS: readonly { upToKm: number; fare: readonly [number, number] }[] = [
+  { upToKm: 1500, fare: [150, 450] },
+  { upToKm: 5000, fare: [300, 650] },
+  { upToKm: 9500, fare: [700, 1400] },
+  { upToKm: Infinity, fare: [1000, 2000] },
+]
+
+/** Round-trip fare per person for a couple living in `home`, or the cost of driving. */
+export function farePerPerson(home: RegionId | undefined, place: Place): readonly [number, number] {
+  if (!home || travelTo(home, place) === 'drive') return COSTS.drivePerPerson
+  const km = flightKm(home, place)
+  return FARE_BANDS.find((b) => km <= b.upToKm)!.fare
+}
+
 /** A rough, honest range for a board at a place. Trims are ids from TRIMS. */
 export function estimate(answers: Answers, place: Place, trims: readonly string[] = []): Estimate {
   const party = partyFrom(answers)
@@ -67,32 +124,29 @@ export function estimate(answers: Answers, place: Place, trims: readonly string[
   const nights = Math.max(2, NIGHTS[travel] - (on('fewer-nights') ? 2 : 0))
   const k = place.costIndex
   const extraParty = party.travellers - 2
+  const large = party.guests > 50
 
-  const photo = on('shorter-coverage') ? [1800, 3500] : [2800, 5500]
-  const officiant = on('photographer-officiates') ? [0, 0] : [250, 700]
-  const outfitsPerExtra = on('rent-outfits') ? [80, 200] : [150, 400]
-  const flowersBase = party.celebration ? [1500, 4000] : [150, 450]
+  const photo = on('shorter-coverage') ? COSTS.photoShort : COSTS.photoFullDay
+  const officiant = on('photographer-officiates') ? [0, 0] : COSTS.officiant
+  const perExtra = on('rent-outfits') ? COSTS.outfitPerExtraRented : COSTS.outfitPerExtra
+  const flowersBase = !party.celebration ? COSTS.flowersElopement : large ? COSTS.flowersLarge : COSTS.flowersSmall
   const flowers = on('diy-flowers') ? [flowersBase[0] * 0.4, flowersBase[1] * 0.5] : flowersBase
-  const travelPerPerson: Record<Travel, [number, number]> = {
-    drive: [50, 100],
-    'domestic-flight': [300, 600],
-    international: [700, 1300],
-  }
-  const venue = party.celebration ? [3000, 12000] : [100, 600]
-  const mealPerHead = party.celebration ? [90, 180] : [0, 0]
+  const fare = farePerPerson(answers.homeRegion, place)
+  // Permits are set by governments, so they are not scaled by the local price level.
+  const venue = !party.celebration ? COSTS.permits : (large ? COSTS.venueLarge : COSTS.venueSmall).map((v) => v * k)
 
   const lines: CostLine[] = [
     { id: 'photo', label: 'Photographer', low: photo[0] * k, high: photo[1] * k },
     { id: 'officiant', label: 'Officiant', low: officiant[0] * k, high: officiant[1] * k },
-    { id: 'outfits', label: 'Outfits and alterations', low: 1200 + extraParty * outfitsPerExtra[0], high: 2500 + extraParty * outfitsPerExtra[1] },
+    { id: 'outfits', label: 'Outfits and alterations', low: COSTS.coupleOutfits[0] + extraParty * perExtra[0], high: COSTS.coupleOutfits[1] + extraParty * perExtra[1] },
     { id: 'flowers', label: 'Flowers', low: flowers[0] * k, high: flowers[1] * k },
     { id: 'stay', label: `Stay, ${nights} nights`, low: place.lodgingPerNight[0] * nights, high: place.lodgingPerNight[1] * nights },
-    { id: 'food', label: 'Food while you are there', low: party.travellers * nights * 30 * k, high: party.travellers * nights * 60 * k },
-    { id: 'travel', label: 'Getting there', low: party.travellers * travelPerPerson[travel][0], high: party.travellers * travelPerPerson[travel][1] },
-    { id: 'venue', label: party.celebration ? 'Venue' : 'Permits and fees', low: venue[0] * k, high: venue[1] * k },
+    { id: 'food', label: 'Food while you are there', low: party.travellers * nights * COSTS.mealsPerDay[0] * k, high: party.travellers * nights * COSTS.mealsPerDay[1] * k },
+    { id: 'travel', label: 'Getting there', low: party.travellers * fare[0], high: party.travellers * fare[1] },
+    { id: 'venue', label: party.celebration ? 'Venue' : 'Permits and fees', low: venue[0], high: venue[1] },
   ]
   if (party.celebration) {
-    lines.push({ id: 'reception', label: `Dinner for ${party.guests}`, low: party.guests * mealPerHead[0] * k, high: party.guests * mealPerHead[1] * k })
+    lines.push({ id: 'reception', label: `Dinner for ${party.guests}`, low: party.guests * COSTS.dinnerPerHead[0] * k, high: party.guests * COSTS.dinnerPerHead[1] * k })
   }
   const rounded = lines.map((l) => ({ ...l, low: roundTo(l.low, 50), high: roundTo(l.high, 50) }))
   return {

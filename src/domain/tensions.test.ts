@@ -20,6 +20,13 @@ describe('generateTensions', () => {
     expect(generateTensions(byron).map((t) => t.id)).toContain('show-or-warm')
   })
 
+  it('never asks about warmth in the tropics', () => {
+    const bali: Answers = { placeId: 'uluwatu', worldId: 'golden-coast', timing: { planA: { year: 2028, month: 7 } } }
+    const tulum: Answers = { placeId: 'tulum', worldId: 'golden-coast', timing: { planA: { year: 2028, month: 1 } } }
+    expect(generateTensions(bali).map((t) => t.id)).not.toContain('show-or-warm')
+    expect(generateTensions(tulum).map((t) => t.id)).not.toContain('show-or-warm')
+  })
+
   it('always has a fallback pair', () => {
     expect(generateTensions({})).toHaveLength(1)
   })
