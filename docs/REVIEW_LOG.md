@@ -25,4 +25,3 @@ Things for the founder to look at. Tick them off when reviewed.
 ## Slice 9 (polish): for the founder
 
 - Plausible is a paid service: decide before setting `VITE_PLAUSIBLE_DOMAIN`.
-- Icons are a simple placeholder mark (two rings); replace with the real brand mark when there is one.

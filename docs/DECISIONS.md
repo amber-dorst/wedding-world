@@ -84,4 +84,4 @@ Each entry: the decision, why, and whether the founder has confirmed it.
 ## Finishing: outfits for every couple
 
 50. **The look is written for what each of them is wearing.** A new optional step, "What are you each wearing?", asks each of them: a dress, a suit or something else. Every world now has a line for each, and the board shows one line per kind ("Both of you: ..." when they match). With no answer it shows a dress and a suit, so nobody is assumed. The veil question is only asked when one of them wears a dress, or when they have not said. Replaces the gown-only `dress`/`veil` fields. *Default.*
-
+51. **App mark: a world with the sun on its horizon**, in Black diamond, Storm white, Slate and a brighter burgundy (#B83A4B) that holds up at favicon size. It says what the app does: your world, planned around the light. A designer can replace it; the PNGs are rendered from `public/favicon.svg`. *Default.*
