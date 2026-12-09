@@ -4,7 +4,7 @@ import { getWorld } from './worlds'
 
 const isFilled: Record<TileId, (a: Answers) => boolean> = {
   colours: (a) => (a.palette?.length ?? 0) > 0,
-  look: (a) => Object.keys(a.tensions ?? {}).length > 0,
+  look: (a) => (a.outfits?.length ?? 0) > 0 || Object.keys(a.tensions ?? {}).length > 0,
   flowers: (a) => Boolean(a.flowers),
   place: (a) => Boolean(a.placeId),
   people: (a) => (a.guests?.length ?? 0) > 0,

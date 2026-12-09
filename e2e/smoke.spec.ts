@@ -45,7 +45,7 @@ test('a couple designs a board, shares it, and starts planning', async ({ page }
   await tap(page, /Split Rock Lighthouse/)
   await noSeriousA11yIssues(page)
   // Optional steps from here: skip through to the board.
-  for (let i = 0; i < 8 && (await page.getByRole('button', { name: /^(Next|Skip for now|See our board)$/ }).count()); i++) {
+  for (let i = 0; i < 12 && (await page.getByRole('button', { name: /^(Next|Skip for now|See our board)$/ }).count()); i++) {
     const timeOfDay = page.getByRole('button', { name: 'Golden hour' })
     const flowers = page.getByRole('button', { name: 'Dark and dramatic' })
     if (await timeOfDay.count()) await timeOfDay.click()

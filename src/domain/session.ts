@@ -6,6 +6,7 @@ import type {
   GuestGroup,
   LandscapeId,
   MotifKind,
+  OutfitId,
   RegionId,
   TimeOfDay,
 } from './types'
@@ -49,6 +50,7 @@ export type StepKind =
   | 'people'
   | 'timing'
   | 'worlds'
+  | 'outfits'
   | 'tension'
   | 'rituals'
   | 'day'
@@ -150,6 +152,12 @@ export const TIMES_OF_DAY: readonly Option<TimeOfDay>[] = [
   { value: 'after-dark', label: 'After dark' },
 ]
 
+export const OUTFITS: readonly Option<OutfitId>[] = [
+  { value: 'dress', label: 'A dress' },
+  { value: 'suit', label: 'A suit' },
+  { value: 'something-else', label: 'Something else' },
+]
+
 export const STEPS: readonly Step[] = [
   {
     id: 'motif-kind',
@@ -247,6 +255,14 @@ export const STEPS: readonly Step[] = [
     kind: 'worlds',
     title: 'Three worlds for you',
     help: 'Each with an estimated cost. Choose one.',
+  },
+  {
+    id: 'outfits',
+    chapter: 'look',
+    kind: 'outfits',
+    title: 'What are you each wearing?',
+    help: 'One for each of you. Your look is written for what you choose.',
+    optional: true,
   },
   { id: 'tension-1', chapter: 'look', kind: 'tension', tensionIndex: 0, title: 'This or that', optional: true },
   { id: 'tension-2', chapter: 'look', kind: 'tension', tensionIndex: 1, title: 'This or that', optional: true },

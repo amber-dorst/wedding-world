@@ -38,7 +38,7 @@ describe('share cards', () => {
       expect(t).toContain(s.name)
       expect(t).toContain(s.hex)
     }
-    expect(t.join(' ')).toMatch(/Let the drama come from the veil/)
+    expect(t.join(' ')).toMatch(/Let the drama come from a veil, cape or coat/)
   })
 
   it('keep body text readable on the card background', () => {

@@ -20,6 +20,7 @@ describe('sanitizeAnswers', () => {
       landscape: 'cliffs-water',
       palette: [{ name: 'Red', hex: 'red' }, { name: 'Ok', hex: '#abcdef' }, { name: '<b>x</b>', hex: '#123456" onload="x' }],
       timing: { planA: { year: 2028, month: 13 } },
+      outfits: ['suit', 'cape', 'dress', 'suit'],
       tensions: { 'show-or-warm': 'maybe', 'veil-or-wind': 'a', 'bad id!': 'b' },
       guests: ['kids', 'aliens', 'kids'],
       budget: { feedback: 'too-high', trims: ['diy-flowers', 7], accepted: { low: 9, high: 1 } },
@@ -30,6 +31,7 @@ describe('sanitizeAnswers', () => {
     expect(out.palette).toEqual([{ name: 'Ok', hex: '#ABCDEF' }])
     expect(out.timing).toBeUndefined()
     expect(out.tensions).toEqual({ 'veil-or-wind': 'a' })
+    expect(out.outfits).toEqual(['suit', 'dress'])
     expect(out.guests).toEqual(['kids'])
     expect(out.budget).toEqual({ feedback: 'too-high', trims: ['diy-flowers'] })
   })

@@ -29,7 +29,7 @@ const RULES: readonly { when: (c: Context) => boolean; tension: Tension }[] = [
       question: 'Show the outfit, or stay warm?',
       a: { label: 'Show it', detail: 'Nothing over the neckline or the back' },
       b: { label: 'Stay warm', detail: 'A jacket, cape or long sleeves over it' },
-      both: { label: 'Both: let the drama come from the veil', detail: 'A long veil or cape that moves, thermal layers underneath, a coat between photos.' },
+      both: { label: 'Both: let the drama come from a veil, cape or coat', detail: 'Something long that moves in the wind, thermal layers underneath, a warm layer between photos.' },
     },
   },
   {
@@ -43,7 +43,8 @@ const RULES: readonly { when: (c: Context) => boolean; tension: Tension }[] = [
     },
   },
   {
-    when: (c) => c.windy,
+    // Only when one of them is wearing a dress, or they have not said.
+    when: (c) => c.windy && (!c.answers.outfits?.length || c.answers.outfits.includes('dress')),
     tension: {
       id: 'veil-or-wind',
       question: 'A long veil, or something the wind can’t take?',
@@ -120,5 +121,12 @@ export function describeLook(answers: Answers): string | undefined {
       const choice = answers.tensions?.[t.id]
       return choice === 'a' ? t.a.label : choice === 'b' ? t.b.label : t.both.label.replace(/^Both: /, '')
     })
-  return [world.dress, ...picks].map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join('. ')
+  return [...outfitLines(world, answers.outfits), ...picks].map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join('. ')
+}
+
+/** One line per kind of outfit they are wearing. When they have not said, a dress and a suit, so nobody is assumed. */
+export function outfitLines(world: World, outfits: Answers['outfits']): string[] {
+  const kinds = [...new Set(outfits?.length ? outfits : (['dress', 'suit'] as const))]
+  if (outfits?.length === 2 && kinds.length === 1) return [`Both of you: ${world.looks[kinds[0]]}`]
+  return kinds.map((k) => world.looks[k])
 }

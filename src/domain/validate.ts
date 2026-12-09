@@ -6,6 +6,7 @@ import {
   GUEST_GROUPS,
   LANDSCAPES,
   MOTIF_KINDS,
+  OUTFITS,
   REGIONS,
   TIMES_OF_DAY,
   WORDS,
@@ -113,6 +114,10 @@ export function sanitizeAnswers(raw: unknown): Answers {
   const world = WORLDS.find((w) => w.id === raw.worldId)
   if (world) out.worldId = world.id
   if (typeof raw.placeId === 'string' && getPlace(raw.placeId)) out.placeId = raw.placeId
+  if (Array.isArray(raw.outfits)) {
+    const outfits = raw.outfits.map((o) => oneOf(OUTFITS, o)).filter((o) => o !== undefined).slice(0, 2)
+    if (outfits.length) out.outfits = outfits
+  }
   if (isRecord(raw.tensions)) {
     const entries = Object.entries(raw.tensions)
       .filter(([id, v]) => ID.test(id) && CHOICES.includes(v as TensionChoice))

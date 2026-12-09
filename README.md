@@ -3,7 +3,7 @@
 A mobile-first web app where a couple designs their wedding visually, then carries that design
 all the way to the day.
 
-1. **Design session**: 19 short steps in 7 chapters. The board builds live as they answer.
+1. **Design session**: 20 short steps in 7 chapters. The board builds live as they answer.
 2. **The board**: their world, place and palette, the day worked back from real sunset times,
    and an estimate they can push back on (too high, about right, we can do more).
 3. **Sharing**: a read-only link and image cards (story, pin, square, and one for a stylist).

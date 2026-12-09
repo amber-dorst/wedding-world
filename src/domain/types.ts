@@ -20,8 +20,8 @@ export interface World {
   id: WorldId
   name: string
   palette: readonly Swatch[]
-  dress: string
-  veil: string
+  /** One line per outfit, so every couple sees themselves: what a dress, a suit, or something else looks like in this world. */
+  looks: Readonly<Record<OutfitId, string>>
   bouquet: string
   setting: string
   details: readonly string[]
@@ -60,6 +60,9 @@ export type Distance = 'close' | 'drive' | 'fly'
 
 export type LandscapeId = 'cliffs-water' | 'woods' | 'desert' | 'city' | 'garden' | 'ballroom' | 'beach' | 'chapel'
 
+/** What one person in the couple is wearing. */
+export type OutfitId = 'dress' | 'suit' | 'something-else'
+
 export type FlowerStyleId = 'dark' | 'wild' | 'lush' | 'white' | 'architectural'
 
 export type TimeOfDay = 'morning' | 'midday' | 'golden-hour' | 'after-dark'
@@ -90,6 +93,8 @@ export interface Answers {
   landscape?: LandscapeId
   worldId?: WorldId
   placeId?: string
+  /** What each of the two of them is wearing, in the order they answered. Up to two. */
+  outfits?: readonly OutfitId[]
   tensions?: Readonly<Record<string, TensionChoice>>
   flowers?: FlowerStyleId
   rituals?: readonly string[]

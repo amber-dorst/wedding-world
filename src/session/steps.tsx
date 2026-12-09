@@ -6,9 +6,10 @@ import { useDesigner } from '../designer/useDesigner'
 import { SWATCH_LIBRARY, suggestPalette, suggestPeople } from '../domain/engine'
 import { formatRange } from '../domain/estimate'
 import { suggestRituals } from '../domain/rituals'
-import { generateTensions } from '../domain/tensions'
+import { generateTensions, outfitLines } from '../domain/tensions'
+import { OUTFITS } from '../domain/session'
 import { MONTHS, formatMonth, thisMonth } from '../domain/months'
-import type { Person, YearMonth } from '../domain/types'
+import type { OutfitId, Person, YearMonth } from '../domain/types'
 import { getWorld } from '../domain/worlds'
 import type { StepBodyProps } from './SessionScreen'
 
@@ -251,6 +252,37 @@ export function WorldsStep({ answers, onChange }: StepBodyProps) {
         )
       })}
       <p className="muted small">Estimates are rough ranges for planning. You can tell us if they're off once your board is ready.</p>
+    </div>
+  )
+}
+
+export function OutfitsStep({ answers, onChange }: StepBodyProps) {
+  const current = answers.outfits ?? []
+  const world = answers.worldId ? getWorld(answers.worldId) : undefined
+  // The second row opens once the first has an answer, so the list never has a gap.
+  const set = (person: 0 | 1, outfit: OutfitId) => onChange({ outfits: person === 0 ? [outfit, ...current.slice(1)] : [current[0], outfit] })
+  return (
+    <div className="stack">
+      {(['One of you', 'The other'] as const).map((who, i) => (
+        <fieldset key={who} className="stack-tight">
+          <legend className="label">{who}</legend>
+          <div className="chips">
+            {OUTFITS.map((o) => (
+              <button key={o.value} type="button" className="chip" aria-pressed={current[i] === o.value} aria-label={`${who}: ${o.label}`} disabled={i === 1 && !current[0]} onClick={() => set(i as 0 | 1, o.value)}>
+                {o.label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+      {world && current.length ? (
+        <div className="card">
+          <span className="label">In {world.name}</span>
+          {outfitLines(world, current).map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
+      ) : null}
     </div>
   )
 }

@@ -80,3 +80,8 @@ Each entry: the decision, why, and whether the founder has confirmed it.
 47. **Accessibility**: axe (WCAG 2.1 AA) runs in the Playwright smoke test on the home page, the session, the board, a shared board and the plan, failing on serious or critical issues. *Default.*
 48. **Couple-inclusive copy pass**: "Order the outfits", "Show the outfit, or stay warm?". The world descriptions still describe a gown first, as in the PRD; worth a second look with real couples. *Default.*
 49. **Share cards end with "Design yours at <address>"**, the PRD's invitation on every card. *Default.*
+
+## Finishing: outfits for every couple
+
+50. **The look is written for what each of them is wearing.** A new optional step, "What are you each wearing?", asks each of them: a dress, a suit or something else. Every world now has a line for each, and the board shows one line per kind ("Both of you: ..." when they match). With no answer it shows a dress and a suit, so nobody is assumed. The veil question is only asked when one of them wears a dress, or when they have not said. Replaces the gown-only `dress`/`veil` fields. *Default.*
+

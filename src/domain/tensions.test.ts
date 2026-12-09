@@ -26,10 +26,40 @@ describe('generateTensions', () => {
 })
 
 describe('describeLook', () => {
-  it('combines the world dress with the choices made', () => {
-    const look = describeLook({ ...north, tensions: { 'show-or-warm': 'both' } })
+  it('combines what each of them is wearing with the choices made', () => {
+    const look = describeLook({ ...north, outfits: ['dress', 'suit'], tensions: { 'show-or-warm': 'both' } })
     expect(look).toContain('Ivory lace')
-    expect(look).toContain('Let the drama come from the veil')
+    expect(look).toContain('Charcoal or black wool')
+    expect(look).toContain('Let the drama come from a veil, cape or coat')
+  })
+
+  it('says it once when they wear the same kind of thing', () => {
+    const look = describeLook({ ...north, outfits: ['suit', 'suit'] }) ?? ''
+    expect(look).toMatch(/^Both of you: Charcoal/)
+    expect(look).not.toContain('Ivory lace')
+  })
+
+  it('shows both a dress and a suit when they have not said', () => {
+    const look = describeLook(north) ?? ''
+    expect(look).toContain('Ivory lace')
+    expect(look).toContain('Charcoal or black wool')
+  })
+
+  it('never assumes a bride or a groom', () => {
+    for (const outfits of [['dress', 'dress'], ['suit', 'suit'], ['something-else', 'dress']] as const) {
+      expect(describeLook({ ...north, outfits })).not.toMatch(/\b(bride|groom|his|her)\b/i)
+    }
+  })
+})
+
+describe('the veil question', () => {
+  const windy: Answers = { placeId: 'neist-point', worldId: 'storm-lighthouse', timing: { planA: { year: 2028, month: 7 } } }
+  it('is asked when one of them wears a dress, or when we do not know', () => {
+    expect(generateTensions({ ...windy, outfits: ['dress', 'suit'] }, 4).map((t) => t.id)).toContain('veil-or-wind')
+    expect(generateTensions(windy, 4).map((t) => t.id)).toContain('veil-or-wind')
+  })
+  it('is not asked when neither of them wears a dress', () => {
+    expect(generateTensions({ ...windy, outfits: ['suit', 'something-else'] }, 4).map((t) => t.id)).not.toContain('veil-or-wind')
   })
 })
 

@@ -33,7 +33,7 @@ describe('BoardScreen', () => {
   it('shows the place, the look, the day and the line', () => {
     render(<Harness />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Split Rock Lighthouse, October')
-    expect(screen.getByText(/Let the drama come from the veil/)).toBeInTheDocument()
+    expect(screen.getByText(/Let the drama come from a veil, cape or coat/)).toBeInTheDocument()
     expect(screen.getByText('Emily: Carries the rings')).toBeInTheDocument()
     expect(screen.getByText('Vows')).toBeInTheDocument()
     expect(screen.getByText('Simul, tempestas sumus.')).toBeInTheDocument()
