@@ -96,6 +96,20 @@ export function candidates(answers: Answers, count = 3): Candidate[] {
     if (chosen.length >= count) break
   }
 
+  // "Somewhere we fly to" pulls places away from home. Keep one nearer option among the first
+  // three shown, if a place in their own region fits the same world and landscape, so they can compare.
+  const home = answers.homeRegion
+  const shown = Math.min(3, chosen.length)
+  if (answers.distance === 'fly' && home && shown === 3 && !chosen.slice(0, shown).some((c) => c.place.region === home)) {
+    const worldId = chosen[0].worldId
+    const near = PLACES.find((p) => p.region === home && p.worlds.includes(worldId) && (!answers.landscape || p.landscapes.includes(answers.landscape)))
+    if (near) {
+      const rest = chosen.filter((c) => c.place.id !== near.id)
+      chosen.splice(0, chosen.length, ...rest.slice(0, shown - 1), { place: near, worldId }, ...rest.slice(shown - 1))
+      chosen.length = Math.min(chosen.length, count)
+    }
+  }
+
   return describeCandidates(answers, chosen)
 }
 

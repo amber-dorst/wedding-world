@@ -24,6 +24,15 @@ describe('rankWorlds', () => {
 })
 
 describe('candidates', () => {
+  it('keeps one place in their own region when a couple says they would fly', () => {
+    const answers = { homeRegion: 'us-west', distance: 'fly', landscape: 'desert', words: ['earthy', 'free'] } as const
+    const list = candidates(answers)
+    // The screen shows the first three of a longer shortlist, so it must hold there too.
+    expect(candidates(answers, 8).slice(0, 3).map((c) => c.place.id)).toEqual(list.map((c) => c.place.id))
+    expect(list.some((c) => c.place.region === 'us-west')).toBe(true)
+    expect(list.some((c) => c.place.region !== 'us-west')).toBe(true)
+  })
+
   it('offers three different places, the drivable one first when they want to stay close', () => {
     const list = candidates(amberAndJames)
     expect(list).toHaveLength(3)

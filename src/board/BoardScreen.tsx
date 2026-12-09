@@ -7,7 +7,7 @@ import { getPlace } from '../domain/places'
 import { suggestRituals } from '../domain/rituals'
 import { FLOWER_STYLES, GUEST_GROUPS } from '../domain/session'
 import { formatClock } from '../domain/sun'
-import { describeLook } from '../domain/tensions'
+import { lookParts } from '../domain/tensions'
 import type { Answers } from '../domain/types'
 import { getWorld } from '../domain/worlds'
 import { formatMonth } from '../domain/months'
@@ -40,6 +40,7 @@ export function BoardScreen({ answers, onChange, onEdit, onShare, onPlan, childr
     )
   }
   const world = getWorld(answers.worldId)
+  const look = lookParts(answers)
   const board = buildBoard(answers)
   const tones = tonesFrom(board.palette)
   const ink = textOn(tones.ground)
@@ -82,7 +83,14 @@ export function BoardScreen({ answers, onChange, onEdit, onShare, onPlan, childr
         </div>
 
         <div className="board-tiles">
-          <Tile title="The look">{describeLook(answers)}</Tile>
+          <Tile title="The look" wide>
+            {look?.outfits.map((line) => (
+              <span key={line} className="board-tile-line">
+                {line}
+              </span>
+            ))}
+            {look?.choices.length ? <span className="board-tile-note">{look.choices.join(' · ')}</span> : null}
+          </Tile>
           <Tile title="Flowers">{flowers ? `${flowers}. ${world.bouquet}` : world.bouquet}</Tile>
           <Tile title="People">
             {people.length
@@ -133,11 +141,11 @@ export function BoardScreen({ answers, onChange, onEdit, onShare, onPlan, childr
   )
 }
 
-function Tile({ title, children }: { title: string; children: ReactNode }) {
+function Tile({ title, children, wide }: { title: string; children: ReactNode; wide?: boolean }) {
   return (
-    <div className="board-tile">
+    <div className={wide ? 'board-tile board-tile-wide' : 'board-tile'}>
       <span className="board-tile-title">{title}</span>
-      <span>{children}</span>
+      <span className="board-tile-body">{children}</span>
     </div>
   )
 }

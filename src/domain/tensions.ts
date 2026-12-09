@@ -112,18 +112,25 @@ export function generateTensions(answers: Answers, max = 2): Tension[] {
     .map((r) => r.tension)
 }
 
-/** A sentence describing the look, from the world and the couple's choices. */
-export function describeLook(answers: Answers): string | undefined {
+/** The look in parts: one line per outfit, then the this-or-that choices they made. */
+export function lookParts(answers: Answers): { outfits: string[]; choices: string[] } | undefined {
   if (!answers.worldId) return undefined
   const world = getWorld(answers.worldId)
   // Every chosen pair counts, even if the situation that raised it is not known here (a shared board has no month).
-  const picks = RULES.map((r) => r.tension)
+  const choices = RULES.map((r) => r.tension)
     .filter((t) => answers.tensions?.[t.id])
     .map((t) => {
       const choice = answers.tensions?.[t.id]
       return choice === 'a' ? t.a.label : choice === 'b' ? t.b.label : t.both.label.replace(/^Both: /, '')
     })
-  return [...outfitLines(world, answers.outfits), ...picks].map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join('. ')
+  const cap = (p: string) => p.charAt(0).toUpperCase() + p.slice(1)
+  return { outfits: outfitLines(world, answers.outfits).map(cap), choices: choices.map(cap) }
+}
+
+/** A sentence describing the look, from the world and the couple's choices. */
+export function describeLook(answers: Answers): string | undefined {
+  const parts = lookParts(answers)
+  return parts ? [...parts.outfits, ...parts.choices].join('. ') : undefined
 }
 
 /** One line per kind of outfit they are wearing. When they have not said, a dress and a suit, so nobody is assumed. */
