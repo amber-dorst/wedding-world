@@ -13,7 +13,7 @@ describe('buildBoard', () => {
   it('fills tiles as answers come in', () => {
     const board = buildBoard({
       motif: { kind: 'ring', description: 'Opal, white at the center, wrapped in black' },
-      people: [{ name: 'Emily', role: 'Carries the rings', age: 7 }],
+      guests: ['kids', 'parent'],
     })
     expect(board.tiles.motif).toBe(true)
     expect(board.tiles.people).toBe(true)

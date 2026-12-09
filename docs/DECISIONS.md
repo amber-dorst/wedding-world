@@ -14,3 +14,10 @@ Each entry: the decision, why, and whether the founder has confirmed it.
    - The designer runs on the server (a Supabase Edge Function calling the Claude API), so the API key never reaches the browser.
    - The scripted rules engine stays, as the fallback when the AI is slow, down or over its spending cap, and as the source of tested defaults (palettes, lead times, cost tables).
    - *Needs the founder:* an Anthropic API key and a monthly spending cap, set up as a server secret. Not in chat.
+
+## Slice 2: session flow
+
+8. **The session is 19 steps in 7 chapters**, defined as data in `src/domain/session.ts`. Optional steps (parts for people, this-or-that, rituals, your line, the day) never block Next. *Default.*
+9. **Progress saves to the device automatically** (localStorage, versioned key `ww.session.v1`). Bad or old saved data starts a fresh session instead of crashing. Saving to an account comes in slice 6. *Default.*
+10. **Hash routing** (`#/session`, `#/board`...) with no router library, so the app works on any static host without server rewrites. *Default, easy to change.*
+11. **"Where's home?" is asked by region** (8 regions), not by address, so we can say what counts as close without collecting a location. *Default.*

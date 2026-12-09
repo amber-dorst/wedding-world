@@ -36,23 +36,66 @@ export interface YearMonth {
 
 export type MotifKind = 'ring' | 'place' | 'song' | 'date' | 'words' | 'how-we-met'
 
+export type GuestGroup = 'just-us' | 'kids' | 'parent' | 'friends' | 'everyone'
+
 export interface Person {
   name: string
   role: string
   age?: number
 }
 
+export type DateCertainty = 'exact' | 'month' | 'depends'
+
+export type RegionId =
+  | 'us-midwest'
+  | 'us-northeast'
+  | 'us-south'
+  | 'us-west'
+  | 'canada'
+  | 'uk-ireland'
+  | 'europe'
+  | 'australia-nz'
+
+export type Distance = 'close' | 'drive' | 'fly'
+
+export type LandscapeId = 'cliffs-water' | 'woods' | 'desert' | 'city' | 'garden' | 'ballroom' | 'beach' | 'chapel'
+
+export type FlowerStyleId = 'dark' | 'wild' | 'lush' | 'white' | 'architectural'
+
+export type TimeOfDay = 'morning' | 'midday' | 'golden-hour' | 'after-dark'
+
+/** For a this-or-that pair: option a, option b, or the resolution that keeps both. */
+export type TensionChoice = 'a' | 'b' | 'both'
+
+export type BudgetFeedback = 'too-high' | 'about-right' | 'more'
+
+export interface BudgetAnswer {
+  feedback: BudgetFeedback
+  /** Ids of the trims the couple switched on (see estimate.ts). */
+  trims: readonly string[]
+  /** The range the couple accepted, in whole US dollars. */
+  accepted?: { low: number; high: number }
+}
+
 export interface Answers {
   motif?: { kind: MotifKind; description: string }
+  words?: readonly string[]
   palette?: readonly Swatch[]
+  guests?: readonly GuestGroup[]
   people?: readonly Person[]
+  dateCertainty?: DateCertainty
   timing?: { planA: YearMonth; planB?: YearMonth }
+  homeRegion?: RegionId
+  distance?: Distance
+  landscape?: LandscapeId
   worldId?: WorldId
-  look?: string
-  flowers?: string
-  place?: string
+  placeId?: string
+  tensions?: Readonly<Record<string, TensionChoice>>
+  flowers?: FlowerStyleId
   rituals?: readonly string[]
   line?: string
+  timeOfDay?: TimeOfDay
+  budget?: BudgetAnswer
 }
 
 /** The tiles on the board strip, in display order. */
