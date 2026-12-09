@@ -21,3 +21,12 @@ Each entry: the decision, why, and whether the founder has confirmed it.
 9. **Progress saves to the device automatically** (localStorage, versioned key `ww.session.v1`). Bad or old saved data starts a fresh session instead of crashing. Saving to an account comes in slice 6. *Default.*
 10. **Hash routing** (`#/session`, `#/board`...) with no router library, so the app works on any static host without server rewrites. *Default, easy to change.*
 11. **"Where's home?" is asked by region** (8 regions), not by address, so we can say what counts as close without collecting a location. *Default.*
+
+## Slice 3: the scripted engine and every session screen
+
+12. **Worlds are ranked by simple, visible rules** (`src/domain/engine.ts`): landscape counts most (3 points), then the three words, the darkness of their palette and the season (1 point each). Deterministic, so it is testable and explainable. *Default.*
+13. **Places come from a catalogue of 40 real places** (`src/domain/places.ts`), at least three per world, across all 8 home regions. Travel is worked out from the home region: same region is a drive, same country a short flight, otherwise passports. *Default.*
+14. **Costs are estimated, never filtered.** `src/domain/estimate.ts` builds a range from the party size, place price level, nights and travel. The numbers are first guesses calibrated against the founder's own North Shore plan (a family of five lands at about $6.5k to $14k). *Default; the table needs real research before launch.*
+15. **This-or-that pairs are generated from the situation** (cold and outdoors, a dark world, wind, a celebration, kids), always with a third "both" answer. Seasons flip in the southern hemisphere. *Default.*
+16. **Safety notes for children are shown only when kids are coming** (e.g. Peggy's Cove rocks, Reynisfjara's sneaker waves). *Default.*
+17. **Colour names under the swatches, not on them**, because some mid-tone swatches (e.g. Driftwood) cannot carry small text at 4.5:1 in either black or white. *Default.*

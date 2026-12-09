@@ -1,5 +1,6 @@
 import { navigate, useRoute } from './router'
 import { SessionScreen } from './session/SessionScreen'
+import { stepRenderers } from './session/steps'
 import { useSession } from './session/useSession'
 
 export default function App() {
@@ -8,7 +9,7 @@ export default function App() {
   const started = state.stepIndex > 0 || Object.keys(state.answers).length > 0
 
   if (route === 'session' && !state.finished) {
-    return <SessionScreen state={state} dispatch={dispatch} onExit={() => navigate('')} />
+    return <SessionScreen state={state} dispatch={dispatch} renderers={stepRenderers} onExit={() => navigate('')} />
   }
 
   if (route === 'session' && state.finished) {
