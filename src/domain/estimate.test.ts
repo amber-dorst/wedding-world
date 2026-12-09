@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Answers } from './types'
-import { estimate, formatRange, formatThousands, partyFrom } from './estimate'
-import { getPlace } from './places'
+import { COSTS, FARE_BANDS, estimate, farePerPerson, formatRange, formatThousands, partyFrom } from './estimate'
+import { PLACES, getPlace } from './places'
 
 const family: Answers = { guests: ['kids', 'parent'], homeRegion: 'us-midwest' }
 
@@ -47,6 +47,44 @@ describe('estimate', () => {
   it('adds a dinner line for a celebration', () => {
     expect(estimate({ guests: ['friends'] }, splitRock).lines.some((l) => l.id === 'reception')).toBe(true)
     expect(estimate(family, splitRock).lines.some((l) => l.id === 'reception')).toBe(false)
+  })
+
+  it('prices a big celebration above a small one, venue and flowers included', () => {
+    const line = (a: Answers, id: string) => estimate(a, splitRock).lines.find((l) => l.id === id)!
+    const small: Answers = { guests: ['friends'], homeRegion: 'us-midwest' }
+    const big: Answers = { guests: ['everyone'], homeRegion: 'us-midwest' }
+    expect(line(big, 'venue').low).toBeGreaterThan(line(small, 'venue').high)
+    expect(line(big, 'flowers').low).toBeGreaterThan(line(small, 'flowers').low)
+    expect(line(small, 'flowers').low).toBeGreaterThan(line(family, 'flowers').high)
+  })
+
+  it('keeps elopement permits at the same price wherever the place is', () => {
+    const permits = (id: string) => estimate(family, getPlace(id)!).lines.find((l) => l.id === 'venue')!
+    expect(permits('new-york')).toEqual(permits('ubud'))
+  })
+
+  it('prices flights by distance: Mexico is cheaper than Japan from the Midwest', () => {
+    const travel = (id: string) => estimate(family, getPlace(id)!).lines.find((l) => l.id === 'travel')!
+    expect(travel('tulum').high).toBeLessThan(travel('kyoto').low)
+    expect(farePerPerson('us-midwest', getPlace('kyoto')!)).toEqual(FARE_BANDS[FARE_BANDS.length - 1].fare)
+    expect(farePerPerson('us-west', getPlace('split-rock')!)).toEqual([300, 650])
+    expect(farePerPerson('us-midwest', splitRock)).toEqual(COSTS.drivePerPerson)
+    expect(farePerPerson(undefined, getPlace('kyoto')!)).toEqual(COSTS.drivePerPerson)
+  })
+
+  it('has every cost range low to high', () => {
+    for (const [id, [low, high]] of Object.entries(COSTS)) expect(low, id).toBeLessThan(high)
+    for (const band of FARE_BANDS) expect(band.fare[0]).toBeLessThan(band.fare[1])
+  })
+
+  it('gives every place in the catalogue a positive, ordered estimate', () => {
+    for (const place of PLACES) {
+      for (const homeRegion of ['us-midwest', 'europe', 'asia'] as const) {
+        const e = estimate({ ...family, homeRegion }, place)
+        expect(e.low, place.id).toBeGreaterThan(0)
+        expect(e.low, place.id).toBeLessThan(e.high)
+      }
+    }
   })
 })
 

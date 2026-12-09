@@ -52,8 +52,10 @@ export type RegionId =
   | 'us-south'
   | 'us-west'
   | 'canada'
+  | 'mexico-caribbean'
   | 'uk-ireland'
   | 'europe'
+  | 'asia'
   | 'australia-nz'
 
 export type Distance = 'close' | 'drive' | 'fly'

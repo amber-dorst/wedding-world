@@ -115,8 +115,10 @@ export const REGIONS: readonly Option<RegionId>[] = [
   { value: 'us-south', label: 'US South' },
   { value: 'us-west', label: 'US West' },
   { value: 'canada', label: 'Canada' },
+  { value: 'mexico-caribbean', label: 'Mexico and the Caribbean' },
   { value: 'uk-ireland', label: 'UK and Ireland' },
   { value: 'europe', label: 'Europe' },
+  { value: 'asia', label: 'Asia' },
   { value: 'australia-nz', label: 'Australia and New Zealand' },
 ]
 

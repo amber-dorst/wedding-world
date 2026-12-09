@@ -86,6 +86,8 @@ const RULES: readonly { when: (c: Context) => boolean; tension: Tension }[] = [
 ]
 
 function isCold(month: number, lat: number): boolean {
+  // The tropics have no cold season to dress for.
+  if (Math.abs(lat) < 23.5) return false
   const northernWinter = month >= 10 || month <= 4
   return lat >= 0 ? northernWinter : !northernWinter
 }
