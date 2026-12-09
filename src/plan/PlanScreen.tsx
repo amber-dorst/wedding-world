@@ -1,3 +1,4 @@
+import { track } from '../analytics/analytics'
 import { type FormEvent, useId, useState } from 'react'
 import { datesToEvents, toIcs } from '../domain/ics'
 import { type Plan, type PlanAction, nextDate, progress, timeline, totals, weddingDate } from '../domain/plan'
@@ -49,6 +50,7 @@ export function PlanScreen({ plan, answers, apply, view, onView, onOpen, onBack,
   }
 
   function exportCalendar() {
+    track('Calendar exported')
     const ics = toIcs(datesToEvents(timeline(plan, answers), wedding, place?.name), new Date())
     const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }))
     const a = document.createElement('a')

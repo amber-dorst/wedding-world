@@ -1,3 +1,4 @@
+import { track } from './analytics/analytics'
 import { useEffect, useState } from 'react'
 import { AccountScreen } from './account/AccountScreen'
 import { BoardScreen } from './board/BoardScreen'
@@ -12,7 +13,7 @@ import { ElementScreen } from './plan/ElementScreen'
 import { PlanScreen, type PlanView } from './plan/PlanScreen'
 import { usePlan } from './plan/usePlan'
 import { SessionScreen } from './session/SessionScreen'
-import { stepRenderers } from './session/steps'
+import { stepRenderers } from './session/stepRenderers'
 import { useSession } from './session/useSession'
 import { ShareScreen } from './share/ShareScreen'
 
@@ -40,7 +41,10 @@ export default function App({ backend: given }: Props) {
   }, [loading])
 
   useEffect(() => {
-    if (route === 'session' && state.finished) navigate('board')
+    if (route === 'session' && state.finished) {
+      track('Board finished')
+      navigate('board')
+    }
   }, [route, state.finished])
 
   if (route.startsWith('b/')) {
@@ -127,7 +131,10 @@ export default function App({ backend: given }: Props) {
           navigate('session')
         }}
         onShare={() => navigate('share')}
-        onPlan={() => navigate('plan')}
+        onPlan={() => {
+          track('Plan opened')
+          navigate('plan')
+        }}
       >
         <p className="save-status" role="status">
           {saveStatus === 'saving' ? 'Saving...' : saveStatus === 'saved' ? `Saved ${where}.` : saveStatus === 'error' ? 'Not saved yet. We will try again on your next change.' : ''}
@@ -150,7 +157,14 @@ export default function App({ backend: given }: Props) {
           Open your board
         </button>
       ) : null}
-      <button type="button" className={state.finished ? 'btn btn-secondary' : 'btn btn-primary'} onClick={() => navigate('session')}>
+      <button
+        type="button"
+        className={state.finished ? 'btn btn-secondary' : 'btn btn-primary'}
+        onClick={() => {
+          if (!started) track('Session started')
+          navigate('session')
+        }}
+      >
         {started ? 'Continue your board' : 'Start your board'}
       </button>
       {started ? (

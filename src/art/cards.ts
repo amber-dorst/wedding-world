@@ -1,5 +1,6 @@
 import { textOn } from '../domain/colour'
 import { buildBoard } from '../domain/board'
+import { monthName } from '../domain/months'
 import { getPlace } from '../domain/places'
 import { FLOWER_STYLES, TIMES_OF_DAY } from '../domain/session'
 import { DEFAULT_SHARE, type ShareOptions, shareableAnswers } from '../domain/share'
@@ -49,11 +50,11 @@ export interface Card {
   ops: CardOp[]
 }
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-
 const MUTED_ON = { '#FFFFFF': 'rgba(255,255,255,.78)', '#15191D': 'rgba(21,25,29,.78)' } as Record<string, string>
 
-export function buildCard(kind: CardKind, source: Answers, options: ShareOptions = DEFAULT_SHARE): Card | undefined {
+/** `site` is the app's address, printed at the foot so every card is an invitation. */
+export function buildCard(kind: CardKind, source: Answers, options: ShareOptions = DEFAULT_SHARE, site?: string): Card | undefined {
+  const foot = site ? `Design yours at ${site}` : 'Wedding Worlds'
   const answers = shareableAnswers(source, options)
   const place = answers.placeId ? getPlace(answers.placeId) : undefined
   if (!place || !answers.worldId) return undefined
@@ -62,7 +63,7 @@ export function buildCard(kind: CardKind, source: Answers, options: ShareOptions
   const tones = tonesFrom(board.palette)
   const { width: W, height: H } = CARD_SIZES[kind]
   const landscape = answers.landscape && place.landscapes.includes(answers.landscape) ? answers.landscape : place.landscapes[0]
-  const month = answers.timing ? MONTHS[answers.timing.planA.month - 1] : undefined
+  const month = answers.timing ? monthName(answers.timing.planA.month) : undefined
   const title = month ? `${place.name}, ${month}` : place.name
   const ops: CardOp[] = []
   const pad = Math.round(W * 0.075)
@@ -105,7 +106,7 @@ export function buildCard(kind: CardKind, source: Answers, options: ShareOptions
       ops.push({ op: 'text', text: value, x: pad, y: y + 40, size: 32, family: 'sans', color: ink, maxWidth: inner, maxLines: 3, lineHeight: 1.35 })
       y += 210
     }
-    footer(ops, W, H, pad, ink)
+    footer(ops, W, H, pad, ink, foot)
     return { kind, width: W, height: H, ops }
   }
 
@@ -142,12 +143,12 @@ export function buildCard(kind: CardKind, source: Answers, options: ShareOptions
     y += 180
     strip(y, 40, line)
   }
-  footer(ops, W, H, pad, ink)
+  footer(ops, W, H, pad, ink, foot)
   return { kind, width: W, height: H, ops }
 }
 
-function footer(ops: CardOp[], W: number, H: number, pad: number, ink: string) {
-  ops.push({ op: 'text', text: 'Wedding Worlds', x: W / 2, y: H - pad * 0.9, size: 24, family: 'sans', weight: 500, color: ink, align: 'center', maxWidth: W - pad * 2, upper: true })
+function footer(ops: CardOp[], W: number, H: number, pad: number, ink: string, text: string) {
+  ops.push({ op: 'text', text, x: W / 2, y: H - pad * 0.9, size: 24, family: 'sans', weight: 500, color: ink, align: 'center', maxWidth: W - pad * 2, upper: text === 'Wedding Worlds' })
 }
 
 export function cardFileName(kind: CardKind, answers: Answers): string {

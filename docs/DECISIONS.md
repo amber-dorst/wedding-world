@@ -72,3 +72,11 @@ Each entry: the decision, why, and whether the founder has confirmed it.
 42. **Minimum data and no content logging** (see docs/DESIGNER.md). *Default.*
 43. **Model: `claude-opus-5-5`, effort low, with server-side refusal fallbacks.** **Huge decision** (model and cost): see docs/DESIGNER.md for the cost estimate and the cheaper option.
 44. **Edge Functions are type-checked in CI** against the real SDK types through a small Deno shim (`supabase/functions/_types`). *Default.*
+
+## Slice 9: polish
+
+45. **Installable PWA with a small hand-written service worker**: pages network-first with an offline fallback, hashed assets cache-first, nothing from other origins cached (so no account data or designer replies sit in the cache). *Default.*
+46. **Analytics: Plausible, off unless `VITE_PLAUSIBLE_DOMAIN` is set**, using the manual script so every address is reduced to its route name before sending; a shared board (which lives in the link) can never reach the analytics server. Eight named events, no personal data. *Default.* Plausible is a paid vendor: **founder decision** before it is switched on.
+47. **Accessibility**: axe (WCAG 2.1 AA) runs in the Playwright smoke test on the home page, the session, the board, a shared board and the plan, failing on serious or critical issues. *Default.*
+48. **Couple-inclusive copy pass**: "Order the outfits", "Show the outfit, or stay warm?". The world descriptions still describe a gown first, as in the PRD; worth a second look with real couples. *Default.*
+49. **Share cards end with "Design yours at <address>"**, the PRD's invitation on every card. *Default.*

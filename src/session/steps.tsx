@@ -7,20 +7,10 @@ import { SWATCH_LIBRARY, suggestPalette, suggestPeople } from '../domain/engine'
 import { formatRange } from '../domain/estimate'
 import { suggestRituals } from '../domain/rituals'
 import { generateTensions } from '../domain/tensions'
+import { MONTHS, formatMonth, thisMonth } from '../domain/months'
 import type { Person, YearMonth } from '../domain/types'
 import { getWorld } from '../domain/worlds'
-import type { StepBodyProps, StepRenderers } from './SessionScreen'
-
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-
-export function thisMonth(now: Date = new Date()): YearMonth {
-  return { year: now.getFullYear(), month: now.getMonth() + 1 }
-}
-
-export function formatMonth(m: YearMonth, short = false): string {
-  const name = MONTHS[m.month - 1]
-  return `${short ? name.slice(0, 3) : name} ${m.year}`
-}
+import type { StepBodyProps } from './SessionScreen'
 
 export function PaletteStep({ answers, onChange }: StepBodyProps) {
   const suggestion = suggestPalette(answers)
@@ -30,6 +20,8 @@ export function PaletteStep({ answers, onChange }: StepBodyProps) {
   // Seed the palette the first time this step is shown, so the board fills in straight away.
   useEffect(() => {
     if (!answers.palette?.length) onChange({ palette: suggestion.palette })
+    // Runs once when the step mounts; later changes are the couple's own.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const alternatives = SWATCH_LIBRARY.filter((s) => !palette.some((p) => p.hex === s.hex)).slice(0, 12)
@@ -318,14 +310,4 @@ export function DayStep({ answers }: StepBodyProps) {
       <DayPlanList plan={plan} />
     </div>
   )
-}
-
-export const stepRenderers: StepRenderers = {
-  day: (p) => <DayStep {...p} />,
-  palette: (p) => <PaletteStep {...p} />,
-  people: (p) => <PeopleStep {...p} />,
-  timing: (p) => <TimingStep {...p} />,
-  worlds: (p) => <WorldsStep {...p} />,
-  tension: (p) => <TensionStep key={p.step.id} {...p} />,
-  rituals: (p) => <RitualsStep {...p} />,
 }

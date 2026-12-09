@@ -10,7 +10,7 @@ import { formatClock } from '../domain/sun'
 import { describeLook } from '../domain/tensions'
 import type { Answers } from '../domain/types'
 import { getWorld } from '../domain/worlds'
-import { formatMonth } from '../session/steps'
+import { formatMonth } from '../domain/months'
 import { DayPlanList } from './DayPlanList'
 import { EstimateBlock } from './EstimateBlock'
 

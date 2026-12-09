@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { describe, expect, it } from 'vitest'
 import type { Answers } from '../domain/types'
 import { BoardScreen } from './BoardScreen'
@@ -20,10 +20,12 @@ const answers: Answers = {
   timeOfDay: 'golden-hour',
 }
 
-let latest: Answers = answers
+const seen: { latest: Answers } = { latest: answers }
 function Harness() {
   const [a, setA] = useState(answers)
-  latest = a
+  useEffect(() => {
+    seen.latest = a
+  }, [a])
   return <BoardScreen answers={a} onChange={(p) => setA({ ...a, ...p })} onEdit={() => {}} />
 }
 
@@ -45,15 +47,15 @@ describe('BoardScreen', () => {
     fireEvent.click(screen.getByLabelText(/Make your own flowers/))
     fireEvent.click(screen.getByLabelText(/Two fewer nights/))
     expect(range()).not.toBe(before)
-    expect(latest.budget?.feedback).toBe('too-high')
-    expect(latest.budget?.trims).toEqual(['diy-flowers', 'fewer-nights'])
-    expect(latest.budget?.accepted?.high).toBeGreaterThan(0)
+    expect(seen.latest.budget?.feedback).toBe('too-high')
+    expect(seen.latest.budget?.trims).toEqual(['diy-flowers', 'fewer-nights'])
+    expect(seen.latest.budget?.accepted?.high).toBeGreaterThan(0)
   })
 
   it('saves the estimate as the budget when it is about right', () => {
     render(<Harness />)
     fireEvent.click(screen.getByRole('button', { name: 'About right' }))
     expect(screen.getByText(/Saved as your budget/)).toBeInTheDocument()
-    expect(latest.budget?.feedback).toBe('about-right')
+    expect(seen.latest.budget?.feedback).toBe('about-right')
   })
 })

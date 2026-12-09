@@ -11,7 +11,7 @@ export const LEAD_TIMES: readonly LeadTime[] = [
   { task: 'Book the photographer', monthsBefore: 12 },
   { task: 'Book where you stay', monthsBefore: 12 },
   { task: 'Ask about ceremony permits', monthsBefore: 10 },
-  { task: 'Order the dress', monthsBefore: 8 },
+  { task: 'Order the outfits', monthsBefore: 8 },
   { task: 'Partner, kids and family outfits', monthsBefore: 6 },
   { task: 'Book flowers, hair and makeup, and dinner', monthsBefore: 4 },
   { task: 'Alterations and first vow drafts', monthsBefore: 2 },

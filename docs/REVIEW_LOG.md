@@ -21,3 +21,9 @@ Things for the founder to look at. Tick them off when reviewed.
 - **Huge decision: AI model and cost.** Default `claude-opus-5-5` at effort low, roughly $0.01 to $0.04 per couple, capped at 300 calls a day (about $12/day worst case). Consider an eval against `claude-haiku-5-5` before launch. Needs an Anthropic API key set as a function secret.
 - **Huge decision: sending couples' stories to a model provider.** Only the motif text (280 characters) and non-identifying choices are sent; no names, ages, years or money. Needs a line in the privacy policy, and a check of the provider's retention terms.
 - The designer has not been run against the live API from here (no key, no spend). First run: deploy, set `DESIGNER_ENABLED=on` with a low cap, try a few sessions, read `designer_usage`.
+
+## Slice 9 (polish): for the founder
+
+- Plausible is a paid service: decide before setting `VITE_PLAUSIBLE_DOMAIN`.
+- World "look" descriptions lead with a gown (from the PRD). Consider a second outfit line per world.
+- Icons are a simple placeholder mark (two rings); replace with the real brand mark when there is one.

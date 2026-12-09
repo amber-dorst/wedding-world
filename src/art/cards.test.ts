@@ -54,6 +54,13 @@ describe('share cards', () => {
     }
   })
 
+  it('end with an invitation to the app', () => {
+    expect(texts('square').at(-1)).toBe('Wedding Worlds')
+    const card = buildCard('square', NORTH_SHORE, undefined, 'weddingworlds.app')!
+    const last = card.ops.at(-1)!
+    expect(last.op === 'text' && last.text).toBe('Design yours at weddingworlds.app')
+  })
+
   it('need a place', () => {
     expect(buildCard('story', { worldId: 'storm-lighthouse' })).toBeUndefined()
     expect(cardFileName('pin', NORTH_SHORE)).toBe('wedding-worlds-split-rock-pin.png')

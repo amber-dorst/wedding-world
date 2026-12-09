@@ -3,7 +3,7 @@ import { useReducer } from 'react'
 import { describe, expect, it } from 'vitest'
 import { initialSession, sessionReducer } from '../domain/sessionState'
 import { SessionScreen } from './SessionScreen'
-import { stepRenderers } from './steps'
+import { stepRenderers } from './stepRenderers'
 
 function Harness() {
   const [state, dispatch] = useReducer(sessionReducer, initialSession)
@@ -48,7 +48,7 @@ describe('the whole design session', () => {
     expect(title()).toBe('Three worlds for you')
     tap(/Split Rock Lighthouse/)
     next()
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Show the dress, or stay warm?')
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Show the outfit, or stay warm?')
     tap(/Both: let the drama come from the veil/)
     next()
     next()

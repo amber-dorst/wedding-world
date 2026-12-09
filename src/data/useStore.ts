@@ -1,3 +1,4 @@
+import { track } from '../analytics/analytics'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { type Backend, moveDeviceBoards } from './backend'
 import type { Account, BoardRepository } from './repository'
@@ -33,6 +34,7 @@ export function useStore(backend: Backend, loading = false): Store {
     const stop = auth.onChange((a) => {
       if (!live) return
       setAccount(a)
+      if (a) track('Signed in')
       if (a && backend.account) {
         moveDeviceBoards(backend.device, backend.account)
           .then((n) => {

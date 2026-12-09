@@ -26,7 +26,7 @@ const RULES: readonly { when: (c: Context) => boolean; tension: Tension }[] = [
     when: (c) => c.cold && c.outdoor,
     tension: {
       id: 'show-or-warm',
-      question: 'Show the dress, or stay warm?',
+      question: 'Show the outfit, or stay warm?',
       a: { label: 'Show it', detail: 'Nothing over the neckline or the back' },
       b: { label: 'Stay warm', detail: 'A jacket, cape or long sleeves over it' },
       both: { label: 'Both: let the drama come from the veil', detail: 'A long veil or cape that moves, thermal layers underneath, a coat between photos.' },

@@ -1,3 +1,4 @@
+import { track } from '../analytics/analytics'
 import { useId, useState } from 'react'
 import { CARD_SIZES, type CardKind, buildCard, cardFileName } from '../art/cards'
 import { type ShareOptions, DEFAULT_SHARE, shareUrl } from '../domain/share'
@@ -24,18 +25,20 @@ export function ShareScreen({ answers, onBack }: Props) {
     try {
       await navigator.clipboard.writeText(link)
       setStatus('Link copied.')
+      track('Share link copied', { names: String(options.names), month: String(options.date) })
     } catch {
       setStatus('Copy did not work here. Select the link above and copy it.')
     }
   }
 
   async function save(kind: CardKind) {
-    const card = buildCard(kind, answers, options)
+    const card = buildCard(kind, answers, options, location.host)
     if (!card) return
     setBusy(kind)
     setStatus(`Making your ${CARD_SIZES[kind].label.toLowerCase()} card...`)
     try {
       const how = await deliverFile(await renderCard(card), cardFileName(kind, answers))
+      track('Card saved', { kind })
       setStatus(how === 'shared' ? 'Shared.' : `Saved ${cardFileName(kind, answers)}.`)
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'Something went wrong making the image.')

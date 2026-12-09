@@ -23,7 +23,7 @@ describe('deadlinesFor', () => {
     const list = deadlinesFor(october2028, { year: 2026, month: 12 })
     const byTask = Object.fromEntries(list.map((d) => [d.task, d.by]))
     expect(byTask['Book the photographer']).toEqual({ year: 2027, month: 10 })
-    expect(byTask['Order the dress']).toEqual({ year: 2028, month: 2 })
+    expect(byTask['Order the outfits']).toEqual({ year: 2028, month: 2 })
   })
 
   it('lists the earliest deadline first', () => {

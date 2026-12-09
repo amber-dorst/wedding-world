@@ -1,3 +1,4 @@
+import { track } from '../analytics/analytics'
 import { type FormEvent, type ReactNode, useId, useState } from 'react'
 import { type Plan, type PlanAction, STATUSES, elementDates, nextDate, safeLink, weddingDate } from '../domain/plan'
 import { formatClock } from '../domain/sun'
@@ -73,7 +74,10 @@ export function ElementScreen({ plan, answers, id, apply, onBack, now: fixedNow 
 
       <div className="status-picker" role="group" aria-label="Where it stands">
         {STATUSES.map((s) => (
-          <button key={s.value} type="button" className="chip" aria-pressed={el.status === s.value} onClick={() => apply({ type: 'status', id: el.id, status: s.value })}>
+          <button key={s.value} type="button" className="chip" aria-pressed={el.status === s.value} onClick={() => {
+              if (s.value === 'booked' && el.status !== 'booked') track('Element booked', { element: el.custom ? 'custom' : el.id })
+              apply({ type: 'status', id: el.id, status: s.value })
+            }}>
             {s.label}
           </button>
         ))}
