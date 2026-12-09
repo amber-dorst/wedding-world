@@ -7,6 +7,10 @@ Each entry: the decision, why, and whether the founder has confirmed it.
 1. **The quiz becomes a design session.** About 20 steps in 7 chapters (story, people, timing, where, the look, the moments, the day). The board builds live as couples answer. The 8 worlds become the starting look, not the final result. *Confirmed by the founder (mocks reviewed).*
 2. **No budget filter up front.** Each world and the finished board show an estimated cost. Couples answer "Too high / About right / We can do more", and that answer becomes their budget. *Confirmed by the founder.*
 3. **Accounts in Release 1.** Couples can save their board, so sign-in moves forward from Release 2. Account deletion and data export ship with it. *Confirmed by the founder.*
-4. **Scripted session in Release 1, no AI.** A branching flow plus rules that generate the candidate worlds and the this-or-that pairs, all defined as data, so a Claude-powered version can replace it later. *Default; founder to confirm.*
+4. ~~Scripted session in Release 1, no AI.~~ Replaced by decision 7.
 5. **Stack:** Vite, React, TypeScript (strict), Vitest, Testing Library, oxlint, GitHub Actions CI. *Default.*
 6. **Sign-in and database: Supabase** (email magic link, Postgres with row-level security). *Default from the PRD; needs the founder to create the project (paid-service check: the free tier is enough to start).*
+7. **Build for the ideal state, not an MVP.** We design the architecture for the full product from the start: the design session, accounts, the planning canvas (dates, cards, costs, day-of schedule), sharing, and a Claude-powered designer that reads the couple's story. We still ship in small vertical slices, but no slice is a throwaway. *Confirmed by the founder.*
+   - The designer runs on the server (a Supabase Edge Function calling the Claude API), so the API key never reaches the browser.
+   - The scripted rules engine stays, as the fallback when the AI is slow, down or over its spending cap, and as the source of tested defaults (palettes, lead times, cost tables).
+   - *Needs the founder:* an Anthropic API key and a monthly spending cap, set up as a server secret. Not in chat.
