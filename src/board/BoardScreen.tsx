@@ -1,0 +1,134 @@
+import type { CSSProperties, ReactNode } from 'react'
+import { sceneSvg, svgDataUrl, tonesFrom } from '../art/scene'
+import { buildBoard } from '../domain/board'
+import { textOn } from '../domain/colour'
+import { planDay } from '../domain/dayplan'
+import { getPlace } from '../domain/places'
+import { suggestRituals } from '../domain/rituals'
+import { FLOWER_STYLES, GUEST_GROUPS } from '../domain/session'
+import { formatClock } from '../domain/sun'
+import { describeLook } from '../domain/tensions'
+import type { Answers } from '../domain/types'
+import { getWorld } from '../domain/worlds'
+import { formatMonth } from '../session/steps'
+import { DayPlanList } from './DayPlanList'
+import { EstimateBlock } from './EstimateBlock'
+
+interface Props {
+  answers: Answers
+  onChange: (patch: Partial<Answers>) => void
+  onEdit: () => void
+  onShare?: () => void
+  onPlan?: () => void
+}
+
+/** The finished board. The couple's palette takes over the whole screen. */
+export function BoardScreen({ answers, onChange, onEdit, onShare, onPlan }: Props) {
+  const place = answers.placeId ? getPlace(answers.placeId) : undefined
+  if (!place || !answers.worldId) {
+    return (
+      <main className="screen">
+        <h1 className="display">Your board needs a place first.</h1>
+        <button type="button" className="btn btn-primary" onClick={onEdit}>
+          Back to the session
+        </button>
+      </main>
+    )
+  }
+  const world = getWorld(answers.worldId)
+  const board = buildBoard(answers)
+  const tones = tonesFrom(board.palette)
+  const ink = textOn(tones.ground)
+  const theme = {
+    '--board-bg': tones.ground,
+    '--board-ink': ink,
+    '--board-panel': ink === '#FFFFFF' ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.06)',
+    '--board-line': ink === '#FFFFFF' ? 'rgba(255,255,255,.28)' : 'rgba(0,0,0,.25)',
+  } as CSSProperties
+  const landscape = answers.landscape && place.landscapes.includes(answers.landscape) ? answers.landscape : place.landscapes[0]
+  const plan = planDay(answers)
+  const month = answers.timing?.planA
+  const rituals = suggestRituals(answers).filter((r) => answers.rituals?.includes(r.id))
+  const people = (answers.people ?? []).filter((p) => p.role.trim())
+  const flowers = FLOWER_STYLES.find((f) => f.value === answers.flowers)?.label
+
+  return (
+    <main className="board" style={theme}>
+      <div className="board-hero">
+        <img
+          src={svgDataUrl(sceneSvg({ landscape, palette: board.palette, width: 480, height: 300 }))}
+          alt={`Illustration of ${place.note.toLowerCase()}, in your colours`}
+          width={480}
+          height={300}
+        />
+        <div className="board-hero-text">
+          <span className="board-eyebrow">{world.name}, your way</span>
+          <h1 className="board-title">
+            {place.name}
+            {month ? `, ${formatMonth(month).split(' ')[0]}` : ''}
+          </h1>
+        </div>
+      </div>
+
+      <div className="board-body">
+        <div className="board-palette" role="img" aria-label={`Palette: ${board.palette.map((s) => s.name).join(', ')}`}>
+          {board.palette.map((s) => (
+            <span key={s.hex + s.name} style={{ background: s.hex }} />
+          ))}
+        </div>
+
+        <div className="board-tiles">
+          <Tile title="The look">{describeLook(answers)}</Tile>
+          <Tile title="Flowers">{flowers ? `${flowers}. ${world.bouquet}` : world.bouquet}</Tile>
+          <Tile title="People">
+            {people.length
+              ? people.map((p) => (p.name.trim() ? `${p.name}: ${p.role}` : p.role)).join('. ')
+              : (answers.guests ?? []).map((g) => GUEST_GROUPS.find((o) => o.value === g)?.label).join(', ') || 'Just the two of you'}
+          </Tile>
+          <Tile title="Rituals">{rituals.length ? rituals.map((r) => r.title).join('. ') : 'Add some from your session.'}</Tile>
+        </div>
+
+        {plan ? (
+          <section aria-labelledby="day-title">
+            <h2 id="day-title" className="board-h2">
+              The day, worked back from the light
+            </h2>
+            <p className="small">
+              Mid {month ? formatMonth(month) : 'month'} at {place.name}: sunrise {formatClock(plan.sunrise)}, sunset {formatClock(plan.sunset)}.
+            </p>
+            <DayPlanList plan={plan} />
+          </section>
+        ) : null}
+
+        <EstimateBlock answers={answers} place={place} onChange={onChange} />
+
+        {board.line ? <p className="board-line">{board.line}</p> : null}
+
+        <div className="board-actions">
+          {onShare ? (
+            <button type="button" className="btn btn-ghost" onClick={onShare}>
+              Share
+            </button>
+          ) : null}
+          {onPlan ? (
+            <button type="button" className="btn btn-light" onClick={onPlan}>
+              Start planning it
+            </button>
+          ) : null}
+        </div>
+        <button type="button" className="btn-link board-link" onClick={onEdit}>
+          Change your answers
+        </button>
+      </div>
+    </main>
+  )
+}
+
+function Tile({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="board-tile">
+      <span className="board-tile-title">{title}</span>
+      <span>{children}</span>
+    </div>
+  )
+}

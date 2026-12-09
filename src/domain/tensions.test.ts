@@ -29,7 +29,7 @@ describe('describeLook', () => {
   it('combines the world dress with the choices made', () => {
     const look = describeLook({ ...north, tensions: { 'show-or-warm': 'both' } })
     expect(look).toContain('Ivory lace')
-    expect(look).toContain('let the drama come from the veil')
+    expect(look).toContain('Let the drama come from the veil')
   })
 })
 

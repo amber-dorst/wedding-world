@@ -66,8 +66,9 @@ select.input { appearance: auto; }
 
 /* Buttons */
 .nav { display: flex; gap: 10px; }
+.nav .btn-primary { flex-grow: 1; }
 .btn { min-height: 52px; padding: 0 20px; border-radius: 12px; font-weight: 500; cursor: pointer; }
-.btn-primary { flex-grow: 1; border: 0; background: var(--black-diamond); color: var(--storm-white); }
+.btn-primary { border: 0; background: var(--black-diamond); color: var(--storm-white); }
 .btn-primary:disabled { background: #8a949b; cursor: not-allowed; }
 .btn-secondary { border: 1px solid var(--line); background: transparent; }
 .btn-link { min-height: 44px; border: 0; background: none; color: var(--accent); font-weight: 500; cursor: pointer; padding: 0; text-align: left; }
@@ -99,3 +100,43 @@ select.input { appearance: auto; }
 .card-dark { background: var(--black-diamond); color: var(--storm-white); border-color: var(--black-diamond); }
 .card-dark[aria-pressed='true'] { outline: 3px solid var(--accent); outline-offset: 2px; }
 .swatch-names { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: -4px; font-size: 11px; line-height: 1.25; color: var(--slate); text-align: center; }
+
+/* Day plan */
+.dayplan { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.dayplan li { display: grid; grid-template-columns: 72px 1fr; gap: 8px; }
+.dayplan-time { font-weight: 600; font-variant-numeric: tabular-nums; }
+.dayplan-light { font-style: italic; }
+
+/* Board: the couple's palette takes over */
+.board { min-height: 100dvh; background: var(--board-bg); color: var(--board-ink); }
+.board-hero { position: relative; max-width: 480px; margin: 0 auto; }
+.board-hero img { display: block; width: 100%; height: auto; }
+.board-hero-text { padding: 16px 24px 0; }
+.board-eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.board-title { margin: 2px 0 0; font: 600 40px/1 var(--serif); }
+.board-body { max-width: 480px; margin: 0 auto; padding: 16px 24px 32px; display: flex; flex-direction: column; gap: 16px; }
+.board-palette { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 28px; border-radius: 8px; overflow: hidden; border: 1px solid var(--board-line); }
+.board-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.board-tile { background: var(--board-panel); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.35; }
+.board-tile-title { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.board-h2 { margin: 0 0 4px; font: 600 24px/1.1 var(--serif); }
+.board-line { margin: 4px 0; text-align: center; font: italic 500 26px/1.2 var(--serif); }
+.board-actions { display: flex; gap: 10px; }
+.board-actions .btn { flex: 1; }
+.board-link { color: var(--board-ink); text-decoration: underline; align-self: center; }
+.btn-ghost { border: 1px solid var(--board-line, var(--line)); background: transparent; color: inherit; }
+.btn-ghost[aria-pressed='true'] { background: var(--board-ink, var(--black-diamond)); color: var(--board-bg, var(--storm-white)); }
+.btn-light { border: 0; background: var(--board-ink); color: var(--board-bg); }
+
+/* Estimate */
+.estimate { border: 1px solid var(--board-line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.estimate-title { margin: 0; font-size: 14px; font-weight: 500; }
+.estimate-range { font-size: 18px; }
+.estimate-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.estimate-choices .btn { min-height: 44px; padding: 0 6px; font-size: 13px; }
+.estimate p, .estimate ul { margin: 0; }
+.trims { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.trim { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; min-height: 44px; }
+.trim input { width: 20px; height: 20px; margin-top: 2px; }
+.lines { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 4px; }
+summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }

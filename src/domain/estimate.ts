@@ -110,6 +110,7 @@ function roundTo(value: number, step: number): number {
 
 /** "$6.5k" style, to the nearest half thousand. */
 export function formatThousands(amount: number): string {
+  if (amount < 1000) return `$${Math.max(0, Math.round(amount / 50) * 50)}`
   const k = Math.round(amount / 500) / 2
   return `$${Number.isInteger(k) ? k.toFixed(0) : k.toFixed(1)}k`
 }

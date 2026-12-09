@@ -119,5 +119,5 @@ export function describeLook(answers: Answers): string | undefined {
       const choice = answers.tensions?.[t.id]
       return choice === 'a' ? t.a.label : choice === 'b' ? t.b.label : t.both.label.replace(/^Both: /, '')
     })
-  return [world.dress, ...picks].join('. ')
+  return [world.dress, ...picks].map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join('. ')
 }

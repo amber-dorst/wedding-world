@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { DayPlanList } from '../board/DayPlanList'
+import { planDay } from '../domain/dayplan'
 import { deadlinesFor } from '../domain/deadlines'
 import { SWATCH_LIBRARY, candidates, suggestPalette, suggestPeople } from '../domain/engine'
 import { formatRange } from '../domain/estimate'
@@ -303,7 +305,18 @@ export function RitualsStep({ answers, onChange }: StepBodyProps) {
   )
 }
 
+export function DayStep({ answers }: StepBodyProps) {
+  const plan = planDay(answers)
+  if (!plan) return <p className="muted">Choose a place, a month and a time of day, and we'll lay out the day.</p>
+  return (
+    <div className="card">
+      <DayPlanList plan={plan} />
+    </div>
+  )
+}
+
 export const stepRenderers: StepRenderers = {
+  day: (p) => <DayStep {...p} />,
   palette: (p) => <PaletteStep {...p} />,
   people: (p) => <PeopleStep {...p} />,
   timing: (p) => <TimingStep {...p} />,

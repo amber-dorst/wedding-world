@@ -30,3 +30,9 @@ Each entry: the decision, why, and whether the founder has confirmed it.
 15. **This-or-that pairs are generated from the situation** (cold and outdoors, a dark world, wind, a celebration, kids), always with a third "both" answer. Seasons flip in the southern hemisphere. *Default.*
 16. **Safety notes for children are shown only when kids are coming** (e.g. Peggy's Cove rocks, Reynisfjara's sneaker waves). *Default.*
 17. **Colour names under the swatches, not on them**, because some mid-tone swatches (e.g. Driftwood) cannot carry small text at 4.5:1 in either black or white. *Default.*
+
+## Slice 4: the board
+
+18. **The day is worked back from real sun times** (NOAA formulas plus the place's time zone), using the 15th of the Plan A month. Golden-hour vows sit about 110 minutes before sunset. No network call. *Default.*
+19. **Estimate feedback is stored on the board** (`budget: {feedback, trims, accepted}`). "About right" saves the trimmed range as the couple's budget; "Too high" offers trims that update the range live; "We can do more" offers upgrades. *Default.*
+20. **The world's palette takes over the board screen**; text colour is picked by contrast, and the hero title sits below the illustration so it never depends on the art for contrast. *Default.*
