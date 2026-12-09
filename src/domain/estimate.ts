@@ -119,7 +119,10 @@ export function farePerPerson(home: RegionId | undefined, place: Place): readonl
 /** A rough, honest range for a board at a place. Trims are ids from TRIMS. */
 export function estimate(answers: Answers, place: Place, trims: readonly string[] = []): Estimate {
   const party = partyFrom(answers)
-  const travel = travelTo(answers.homeRegion, place)
+  // Inside their own region we can't tell how far away they live (a couple "in Asia" could be in
+  // Tokyo or Singapore), so their own answer decides: if they said they'd fly, price a flight.
+  const flyWithinRegion = answers.distance === 'fly' && answers.homeRegion !== undefined && travelTo(answers.homeRegion, place) === 'drive'
+  const travel = flyWithinRegion ? 'domestic-flight' : travelTo(answers.homeRegion, place)
   const on = (id: string) => trims.includes(id)
   const nights = Math.max(2, NIGHTS[travel] - (on('fewer-nights') ? 2 : 0))
   const k = place.costIndex
@@ -131,7 +134,7 @@ export function estimate(answers: Answers, place: Place, trims: readonly string[
   const perExtra = on('rent-outfits') ? COSTS.outfitPerExtraRented : COSTS.outfitPerExtra
   const flowersBase = !party.celebration ? COSTS.flowersElopement : large ? COSTS.flowersLarge : COSTS.flowersSmall
   const flowers = on('diy-flowers') ? [flowersBase[0] * 0.4, flowersBase[1] * 0.5] : flowersBase
-  const fare = farePerPerson(answers.homeRegion, place)
+  const fare = flyWithinRegion ? FARE_BANDS[1].fare : farePerPerson(answers.homeRegion, place)
   // Permits are set by governments, so they are not scaled by the local price level.
   const venue = !party.celebration ? COSTS.permits : (large ? COSTS.venueLarge : COSTS.venueSmall).map((v) => v * k)
 

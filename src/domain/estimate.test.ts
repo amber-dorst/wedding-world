@@ -22,6 +22,16 @@ describe('partyFrom', () => {
 })
 
 describe('estimate', () => {
+  it('prices a flight when a couple in a wide region says they would fly to a place in it', () => {
+    const bali = getPlace('uluwatu')
+    if (!bali) throw new Error('no uluwatu')
+    const driving = estimate({ homeRegion: 'asia', distance: 'drive' }, bali)
+    const flying = estimate({ homeRegion: 'asia', distance: 'fly' }, bali)
+    expect(driving.travel).toBe('drive')
+    expect(flying.travel).toBe('domestic-flight')
+    expect(flying.lines.find((l) => l.id === 'travel')!.low).toBeGreaterThan(driving.lines.find((l) => l.id === 'travel')!.low)
+  })
+
   const splitRock = getPlace('split-rock')!
 
   it('lands near the founder’s own North Shore plan for a family of five', () => {
