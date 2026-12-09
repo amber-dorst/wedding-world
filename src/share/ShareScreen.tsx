@@ -32,7 +32,7 @@ export function ShareScreen({ answers, onBack }: Props) {
   }
 
   async function save(kind: CardKind) {
-    const card = buildCard(kind, answers, options, location.host)
+    const card = buildCard(kind, answers, options, `${location.host}${location.pathname}`.replace(/\/(index\.html)?$/, ''))
     if (!card) return
     setBusy(kind)
     setStatus(`Making your ${CARD_SIZES[kind].label.toLowerCase()} card...`)

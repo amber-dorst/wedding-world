@@ -54,7 +54,8 @@ or analytics.
 ## Deploying
 
 It is a static site (hash routes, no server rewrites needed) plus optional Supabase. Any static
-host works: build with `npm run build` and serve `dist/`. Nothing has been deployed yet.
+host works: build with `npm run build` and serve `dist/`. It is live on GitHub Pages at
+https://amber-dorst.github.io/wedding-world/, deployed by `.github/workflows/pages.yml` on every push to `main`.
 
 ## Decisions
 
