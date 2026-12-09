@@ -2,7 +2,7 @@
  * Compares Claude models on the designer job using the exact production prompt and schema.
  *
  *   npm run eval:designer -- --dry     builds every request, calls nothing (free)
- *   npm run eval:designer              runs 20 couples x 3 models (about $1-2; needs ANTHROPIC_API_KEY)
+ *   npm run eval:designer              runs 20 couples x 3 models (about $1-2; needs ANTHROPIC_API_KEY or WED_API_KEY)
  *
  * Writes scripts/designer-eval/out/: results.json, summary.md, report.html (blind: models
  * shown as A/B/C in a different order per couple; the key is at the bottom of the page).
@@ -206,7 +206,9 @@ async function main(): Promise<void> {
     console.log(`\nDry run: ${cases.length} couples x ${MODELS.length} models = ${cases.length * MODELS.length} calls would be made.`)
     return
   }
-  const client = new Anthropic({ timeout: 60_000, maxRetries: 2 })
+  const apiKey = process.env.ANTHROPIC_API_KEY || process.env.WED_API_KEY
+  if (!apiKey) throw new Error("Set ANTHROPIC_API_KEY or WED_API_KEY")
+  const client = new Anthropic({ apiKey, timeout: 60_000, maxRetries: 2 })
   const jobs = cases.flatMap((_, i) => MODELS.map((m) => () => callModel(client, m, i)))
   const runs = await pool(jobs, 4)
   const rows = summarise(runs)
