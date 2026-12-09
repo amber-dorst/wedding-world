@@ -113,7 +113,8 @@ export function generateTensions(answers: Answers, max = 2): Tension[] {
 export function describeLook(answers: Answers): string | undefined {
   if (!answers.worldId) return undefined
   const world = getWorld(answers.worldId)
-  const picks = generateTensions(answers, 6)
+  // Every chosen pair counts, even if the situation that raised it is not known here (a shared board has no month).
+  const picks = RULES.map((r) => r.tension)
     .filter((t) => answers.tensions?.[t.id])
     .map((t) => {
       const choice = answers.tensions?.[t.id]

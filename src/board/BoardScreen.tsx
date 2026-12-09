@@ -16,22 +16,26 @@ import { EstimateBlock } from './EstimateBlock'
 
 interface Props {
   answers: Answers
-  onChange: (patch: Partial<Answers>) => void
-  onEdit: () => void
+  /** Without onChange the board is read-only (a shared link): no estimate, no editing. */
+  onChange?: (patch: Partial<Answers>) => void
+  onEdit?: () => void
   onShare?: () => void
   onPlan?: () => void
+  children?: ReactNode
 }
 
 /** The finished board. The couple's palette takes over the whole screen. */
-export function BoardScreen({ answers, onChange, onEdit, onShare, onPlan }: Props) {
+export function BoardScreen({ answers, onChange, onEdit, onShare, onPlan, children }: Props) {
   const place = answers.placeId ? getPlace(answers.placeId) : undefined
   if (!place || !answers.worldId) {
     return (
       <main className="screen">
         <h1 className="display">Your board needs a place first.</h1>
-        <button type="button" className="btn btn-primary" onClick={onEdit}>
-          Back to the session
-        </button>
+        {onEdit ? (
+          <button type="button" className="btn btn-primary" onClick={onEdit}>
+            Back to the session
+          </button>
+        ) : null}
       </main>
     )
   }
@@ -62,7 +66,7 @@ export function BoardScreen({ answers, onChange, onEdit, onShare, onPlan }: Prop
           height={300}
         />
         <div className="board-hero-text">
-          <span className="board-eyebrow">{world.name}, your way</span>
+          <span className="board-eyebrow">{world.name}, {onChange ? 'your' : 'their'} way</span>
           <h1 className="board-title">
             {place.name}
             {month ? `, ${formatMonth(month).split(' ')[0]}` : ''}
@@ -100,10 +104,11 @@ export function BoardScreen({ answers, onChange, onEdit, onShare, onPlan }: Prop
           </section>
         ) : null}
 
-        <EstimateBlock answers={answers} place={place} onChange={onChange} />
+        {onChange ? <EstimateBlock answers={answers} place={place} onChange={onChange} /> : null}
 
         {board.line ? <p className="board-line">{board.line}</p> : null}
 
+        {onShare || onPlan ? (
         <div className="board-actions">
           {onShare ? (
             <button type="button" className="btn btn-ghost" onClick={onShare}>
@@ -116,9 +121,13 @@ export function BoardScreen({ answers, onChange, onEdit, onShare, onPlan }: Prop
             </button>
           ) : null}
         </div>
-        <button type="button" className="btn-link board-link" onClick={onEdit}>
-          Change your answers
-        </button>
+        ) : null}
+        {onEdit ? (
+          <button type="button" className="btn-link board-link" onClick={onEdit}>
+            Change your answers
+          </button>
+        ) : null}
+        {children}
       </div>
     </main>
   )

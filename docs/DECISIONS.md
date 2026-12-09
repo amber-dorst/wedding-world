@@ -36,3 +36,11 @@ Each entry: the decision, why, and whether the founder has confirmed it.
 18. **The day is worked back from real sun times** (NOAA formulas plus the place's time zone), using the 15th of the Plan A month. Golden-hour vows sit about 110 minutes before sunset. No network call. *Default.*
 19. **Estimate feedback is stored on the board** (`budget: {feedback, trims, accepted}`). "About right" saves the trimmed range as the couple's budget; "Too high" offers trims that update the range live; "We can do more" offers upgrades. *Default.*
 20. **The world's palette takes over the board screen**; text colour is picked by contrast, and the hero title sits below the illustration so it never depends on the art for contrast. *Default.*
+
+## Slice 5: sharing
+
+21. **Share links carry the board inside the link** (`#/b/<version><base64url JSON>`). No server, no account, nothing stored by us, and the hash never reaches a server log. Links are versioned (`1...`) and every field is validated on the way in (`src/domain/validate.ts`); a damaged link shows a friendly page. *Default; a short-link service would be a hosting decision later.*
+22. **Privacy default for sharing:** only what the board shows travels. The couple's story (motif, words), home region, budget and plan B never travel. Names of their people and the month are off until switched on. *Default.* (Flagged as part of the privacy posture.)
+23. **All untrusted data goes through one validator** (`sanitizeAnswers`): shared links, saved device data and, from slice 6, server rows. Bad fields are dropped one by one, never thrown. *Default.*
+24. **Image cards are drawn on a canvas in the browser** from a pure, tested layout (`src/art/cards.ts`): Story 1080x1920, Pin 1000x1500, Square 1080x1080, and a stylist card 1080x1350 (colours with hex codes, look, flowers, light). The phone's share sheet is used when it accepts files, otherwise a download. *Default.*
+25. **Fonts are self-hosted** through `@fontsource` (Cormorant Garamond, Work Sans), so cards render with the real type, and no third-party font host sees visitors. *Default.*

@@ -1,3 +1,4 @@
+import { sanitizeAnswers } from './validate'
 import type { Answers } from './types'
 import { STEPS, isStepDone } from './session'
 
@@ -49,5 +50,5 @@ export function reviveSession(raw: unknown): SessionState {
     return initialSession
   }
   const stepIndex = Math.min(Math.max(0, Math.floor(value.stepIndex)), STEPS.length - 1)
-  return { version: 1, stepIndex, answers: value.answers, finished: value.finished === true }
+  return { version: 1, stepIndex, answers: sanitizeAnswers(value.answers), finished: value.finished === true }
 }

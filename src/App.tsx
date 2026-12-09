@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
 import { BoardScreen } from './board/BoardScreen'
 import { navigate, useRoute } from './router'
+import { decodeShare } from './domain/share'
 import { SessionScreen } from './session/SessionScreen'
+import { ShareScreen } from './share/ShareScreen'
 import { stepRenderers } from './session/steps'
 import { useSession } from './session/useSession'
 
@@ -13,6 +15,35 @@ export default function App() {
   useEffect(() => {
     if (route === 'session' && state.finished) navigate('board')
   }, [route, state.finished])
+
+  if (route.startsWith('b/')) {
+    const shared = decodeShare(route.slice(2))
+    if (!shared) {
+      return (
+        <main className="screen">
+          <h1 className="display">This board link is damaged.</h1>
+          <p className="muted">Ask for the link again, or design your own.</p>
+          <button type="button" className="btn btn-primary" onClick={() => navigate('')}>
+            Design your own
+          </button>
+        </main>
+      )
+    }
+    return (
+      <BoardScreen answers={shared}>
+        <div className="board-cta">
+          <p>Made with Wedding Worlds.</p>
+          <button type="button" className="btn btn-light" onClick={() => navigate('')}>
+            Design your own world
+          </button>
+        </div>
+      </BoardScreen>
+    )
+  }
+
+  if (route === 'share' && state.answers.placeId) {
+    return <ShareScreen answers={state.answers} onBack={() => navigate('board')} />
+  }
 
   if (route === 'session' && !state.finished) {
     return <SessionScreen state={state} dispatch={dispatch} renderers={stepRenderers} onExit={() => navigate('')} />
@@ -27,6 +58,7 @@ export default function App() {
           dispatch({ type: 'back' })
           navigate('session')
         }}
+        onShare={() => navigate('share')}
       />
     )
   }
