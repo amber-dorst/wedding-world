@@ -63,3 +63,12 @@ Each entry: the decision, why, and whether the founder has confirmed it.
 36. **Calendar export is a downloaded .ics file** with all-day events, not a subscribed feed. A revocable private feed URL (PRD, later) needs a server. *Default.*
 37. **The run of show merges the board's day (worked back from the light) with each element's day-of details**, printable for whoever is coordinating. *Default.*
 38. **The plan is saved with the board** (`plan` column / field) and revived through its own validator; vendor links are kept only if they are http(s). *Default.*
+
+## Slice 8: the Claude-powered designer
+
+39. **The designer chooses, it does not invent.** It re-picks up to three places from a shortlist of eight from our own catalogue and writes one sentence each on why; structured outputs restrict ids to the shortlist, and the app validates again. Tensions, palette and the day stay scripted for now. *Default.*
+40. **Off by default, twice**: the app needs `VITE_DESIGNER=on` and the function needs `DESIGNER_ENABLED=on`. With either off, or on any failure or a 12 s timeout, the scripted engine's places stay. *Default.*
+41. **Spend guard**: a hard daily cap on calls across all couples (`DESIGNER_DAILY_LIMIT`, default 300), counted in Postgres and failing closed; one call per distinct request per page load; 8 KB request limit; 4,000 output tokens. *Default.*
+42. **Minimum data and no content logging** (see docs/DESIGNER.md). *Default.*
+43. **Model: `claude-opus-5-5`, effort low, with server-side refusal fallbacks.** **Huge decision** (model and cost): see docs/DESIGNER.md for the cost estimate and the cheaper option.
+44. **Edge Functions are type-checked in CI** against the real SDK types through a small Deno shim (`supabase/functions/_types`). *Default.*

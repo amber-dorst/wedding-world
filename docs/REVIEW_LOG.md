@@ -15,3 +15,9 @@ Things for the founder to look at. Tick them off when reviewed.
 - **Huge decision: backend vendor and data location.** Default: Supabase (Postgres + auth + edge functions), behind one adapter. Not created; see docs/SETUP_SUPABASE.md. Pick the region deliberately: boards hold personal stories and names of children.
 - **Huge decision: transactional email vendor** for sign-in links before launch (Supabase's built-in mailer is for testing only).
 - Privacy policy and terms are needed before accounts go live (what we store is listed in SETUP_SUPABASE.md section 5).
+
+## Slice 8 (designer): for the founder
+
+- **Huge decision: AI model and cost.** Default `claude-opus-5-5` at effort low, roughly $0.01 to $0.04 per couple, capped at 300 calls a day (about $12/day worst case). Consider an eval against `claude-haiku-5-5` before launch. Needs an Anthropic API key set as a function secret.
+- **Huge decision: sending couples' stories to a model provider.** Only the motif text (280 characters) and non-identifying choices are sent; no names, ages, years or money. Needs a line in the privacy policy, and a check of the provider's retention terms.
+- The designer has not been run against the live API from here (no key, no spend). First run: deploy, set `DESIGNER_ENABLED=on` with a low cap, try a few sessions, read `designer_usage`.

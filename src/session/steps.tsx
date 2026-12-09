@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { DayPlanList } from '../board/DayPlanList'
 import { planDay } from '../domain/dayplan'
 import { deadlinesFor } from '../domain/deadlines'
-import { SWATCH_LIBRARY, candidates, suggestPalette, suggestPeople } from '../domain/engine'
+import { useDesigner } from '../designer/useDesigner'
+import { SWATCH_LIBRARY, suggestPalette, suggestPeople } from '../domain/engine'
 import { formatRange } from '../domain/estimate'
 import { suggestRituals } from '../domain/rituals'
 import { generateTensions } from '../domain/tensions'
@@ -214,9 +215,12 @@ function MonthPicker({ label, value, onChange, years }: { label: string; value?:
 }
 
 export function WorldsStep({ answers, onChange }: StepBodyProps) {
-  const list = candidates(answers)
+  const { candidates: list, loading, source } = useDesigner(answers)
   return (
     <div className="stack">
+      <p className="small muted" role="status" aria-live="polite">
+        {loading ? 'Our designer is looking for better fits...' : source === 'designer' ? 'Chosen for you by our designer from places we know.' : ''}
+      </p>
       {list.map((c) => {
         const world = getWorld(c.worldId)
         const pressed = answers.placeId === c.place.id
@@ -238,6 +242,7 @@ export function WorldsStep({ answers, onChange }: StepBodyProps) {
               {c.place.name}, {c.place.area}
             </strong>
             <span className="muted small">{c.place.note}</span>
+            {c.why ? <span className="small why">{c.why}</span> : null}
             <span className="row between">
               <span className="small">Estimated</span>
               <strong>{formatRange(c.estimate.low, c.estimate.high)}</strong>

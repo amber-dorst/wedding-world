@@ -65,13 +65,14 @@ export interface Candidate {
   facts: string[]
   /** Safety note when children are coming. */
   warning?: string
+  /** Why this place suits the couple, in a sentence (from the designer, when it ran). */
+  why?: string
 }
 
 /** Three places to compare, all from the couple's best-matching world where possible. */
 export function candidates(answers: Answers, count = 3): Candidate[] {
   const ranked = rankWorlds(answers).map((r) => r.id)
   const wantsClose = answers.distance === 'close' || answers.distance === 'drive'
-  const party = partyFrom(answers)
 
   const fit = (place: Place): number => {
     const travel = travelTo(answers.homeRegion, place)
@@ -95,6 +96,12 @@ export function candidates(answers: Answers, count = 3): Candidate[] {
     if (chosen.length >= count) break
   }
 
+  return describeCandidates(answers, chosen)
+}
+
+/** Estimates, facts and safety notes for a chosen set of places. */
+export function describeCandidates(answers: Answers, chosen: readonly { place: Place; worldId: WorldId; why?: string }[]): Candidate[] {
+  const party = partyFrom(answers)
   const estimates = chosen.map((c) => estimate(answers, c.place))
   const cheapest = Math.min(...estimates.map((e) => e.low))
   return chosen.map((c, i) => {
@@ -108,6 +115,7 @@ export function candidates(answers: Answers, count = 3): Candidate[] {
       estimate: e,
       facts,
       warning: party.hasKids ? c.place.kidNote : undefined,
+      ...(c.why ? { why: c.why } : {}),
     }
   })
 }

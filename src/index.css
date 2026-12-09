@@ -198,3 +198,4 @@ textarea.input { font: inherit; resize: vertical; }
 }
 .dayof-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .dayof-form .grow { grid-column: 1 / -1; grid-row: 1; }
+.why { font-style: italic; }
