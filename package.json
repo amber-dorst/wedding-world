@@ -8,10 +8,11 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "typecheck": "tsc -b && tsc -p supabase/functions/tsconfig.json",
+    "typecheck": "tsc -b && tsc -p supabase/functions/tsconfig.json && tsc -p scripts/tsconfig.json",
     "test": "vitest run",
     "check": "npm run lint && npm run typecheck && npm test",
-    "e2e": "playwright test --trace off"
+    "e2e": "playwright test --trace off",
+    "eval:designer": "tsx scripts/designer-eval/run.ts"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",
@@ -32,6 +33,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "jsdom": "^31.0.1",
     "oxlint": "^1.94.0",
+    "tsx": "^4.23.15",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

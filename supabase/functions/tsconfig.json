@@ -5,9 +5,17 @@
     "target": "es2023",
     "module": "esnext",
     "moduleResolution": "bundler",
-    "lib": ["ES2023", "DOM"],
+    "lib": [
+      "ES2023",
+      "DOM"
+    ],
     "skipLibCheck": true,
-    "types": []
+    "types": [],
+    "allowImportingTsExtensions": true
   },
-  "include": ["_types/*.d.ts", "*/index.ts"]
+  "include": [
+    "_types/*.d.ts",
+    "*/index.ts",
+    "*/prompt.ts"
+  ]
 }
