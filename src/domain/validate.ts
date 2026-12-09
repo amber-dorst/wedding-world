@@ -32,6 +32,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function text(value: unknown, max: number): string | undefined {
   if (typeof value !== 'string') return undefined
   // Drop control characters; keep ordinary punctuation and any language.
+  // oxlint-disable-next-line no-control-regex
   const clean = value.replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, max)
   return clean
 }

@@ -44,3 +44,12 @@ Each entry: the decision, why, and whether the founder has confirmed it.
 23. **All untrusted data goes through one validator** (`sanitizeAnswers`): shared links, saved device data and, from slice 6, server rows. Bad fields are dropped one by one, never thrown. *Default.*
 24. **Image cards are drawn on a canvas in the browser** from a pure, tested layout (`src/art/cards.ts`): Story 1080x1920, Pin 1000x1500, Square 1080x1080, and a stylist card 1080x1350 (colours with hex codes, look, flowers, light). The phone's share sheet is used when it accepts files, otherwise a download. *Default.*
 25. **Fonts are self-hosted** through `@fontsource` (Cormorant Garamond, Work Sans), so cards render with the real type, and no third-party font host sees visitors. *Default.*
+
+## Slice 6: accounts
+
+26. **Boards save automatically once the session is finished**, a moment after each change, to the device or (when signed in) to the account. A status line says where. *Default.*
+27. **The app talks to a `BoardRepository` interface** (`src/data/repository.ts`) with two adapters: device (localStorage) and account (Supabase). Supabase lives in one file (`src/data/supabase.ts`) loaded only when `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are set, so swapping vendors means replacing one adapter. *Default.* **Huge decision: backend vendor** (see REVIEW_LOG).
+28. **Sign-in is by emailed link only** (no passwords), PKCE flow so the link does not disturb `#/` routes. *Default.*
+29. **On first sign-in, boards made on the device move into the account** and are removed from the device only after the account has stored them. *Default.*
+30. **Row-level security on `boards`**: each account sees and changes only its own rows; anon can do nothing; size limits on the JSON. Account deletion runs in an Edge Function so the service-role key never reaches the browser, and boards go with the account (`on delete cascade`). *Default.*
+31. **Couples can download everything as JSON and delete a board, all boards, or the account**, with a second tap to confirm each delete. *Default.*

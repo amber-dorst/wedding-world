@@ -1,16 +1,39 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { AccountScreen } from './account/AccountScreen'
 import { BoardScreen } from './board/BoardScreen'
-import { navigate, useRoute } from './router'
+import { type Backend, loadBackend } from './data/backend'
+import { cloudConfig } from './data/config'
+import { deviceRepository } from './data/deviceRepository'
+import { useAutosave } from './data/useAutosave'
+import { useStore } from './data/useStore'
 import { decodeShare } from './domain/share'
+import { navigate, useRoute } from './router'
 import { SessionScreen } from './session/SessionScreen'
-import { ShareScreen } from './share/ShareScreen'
 import { stepRenderers } from './session/steps'
 import { useSession } from './session/useSession'
+import { ShareScreen } from './share/ShareScreen'
 
-export default function App() {
+interface Props {
+  /** Tests pass a backend; the app builds one from the environment. */
+  backend?: Backend
+}
+
+export default function App({ backend: given }: Props) {
   const route = useRoute()
   const [state, dispatch] = useSession()
+  const [backend, setBackend] = useState<Backend>(() => given ?? { device: deviceRepository() })
+  const [loading, setLoading] = useState(() => !given && cloudConfig() !== undefined)
+  const store = useStore(backend, loading)
+  const saveStatus = useAutosave(state, dispatch, store)
   const started = state.stepIndex > 0 || Object.keys(state.answers).length > 0
+
+  useEffect(() => {
+    if (!loading) return
+    loadBackend().then((b) => {
+      setBackend(b)
+      setLoading(false)
+    })
+  }, [loading])
 
   useEffect(() => {
     if (route === 'session' && state.finished) navigate('board')
@@ -41,6 +64,27 @@ export default function App() {
     )
   }
 
+  if (route === 'account') {
+    return (
+      <AccountScreen
+        store={store}
+        auth={backend.auth}
+        currentId={state.boardId}
+        onOpen={async (id) => {
+          const board = await store.repo.get(id)
+          if (!board) return
+          dispatch({ type: 'load', boardId: board.id, answers: board.answers, plan: board.plan })
+          navigate('board')
+        }}
+        onNew={() => {
+          dispatch({ type: 'reset' })
+          navigate('session')
+        }}
+        onBack={() => navigate(state.finished ? 'board' : '')}
+      />
+    )
+  }
+
   if (route === 'share' && state.answers.placeId) {
     return <ShareScreen answers={state.answers} onBack={() => navigate('board')} />
   }
@@ -50,6 +94,7 @@ export default function App() {
   }
 
   if (route === 'board' && state.answers.placeId) {
+    const where = store.repo.kind === 'account' ? 'to your account' : 'on this device'
     return (
       <BoardScreen
         answers={state.answers}
@@ -59,7 +104,14 @@ export default function App() {
           navigate('session')
         }}
         onShare={() => navigate('share')}
-      />
+      >
+        <p className="save-status" role="status">
+          {saveStatus === 'saving' ? 'Saving...' : saveStatus === 'saved' ? `Saved ${where}.` : saveStatus === 'error' ? 'Not saved yet. We will try again on your next change.' : ''}
+        </p>
+        <button type="button" className="btn-link board-link" onClick={() => navigate('account')}>
+          Your boards
+        </button>
+      </BoardScreen>
     )
   }
 
@@ -89,6 +141,9 @@ export default function App() {
           Start over
         </button>
       ) : null}
+      <button type="button" className="btn-link" onClick={() => navigate('account')}>
+        Your boards and account
+      </button>
     </main>
   )
 }

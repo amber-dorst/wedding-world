@@ -8,6 +8,10 @@ export interface SessionState {
   answers: Answers
   /** True once the couple has passed the last step. */
   finished: boolean
+  /** The saved board this session is, once it has been saved (see boards.ts). */
+  boardId?: string
+  /** The planning canvas for this board (slice 7). Validated by plan.ts. */
+  plan?: unknown
 }
 
 export type SessionAction =
@@ -16,6 +20,9 @@ export type SessionAction =
   | { type: 'back' }
   | { type: 'goto'; index: number }
   | { type: 'reset' }
+  /** Open a saved board: it lands finished, on the board screen. */
+  | { type: 'load'; boardId: string; answers: Answers; plan?: unknown }
+  | { type: 'saved'; boardId: string }
 
 export const initialSession: SessionState = { version: 1, stepIndex: 0, answers: {}, finished: false }
 
@@ -39,6 +46,10 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
     }
     case 'reset':
       return initialSession
+    case 'load':
+      return { version: 1, stepIndex: STEPS.length - 1, answers: action.answers, finished: true, boardId: action.boardId, plan: action.plan }
+    case 'saved':
+      return state.boardId === action.boardId ? state : { ...state, boardId: action.boardId }
   }
 }
 
@@ -50,5 +61,8 @@ export function reviveSession(raw: unknown): SessionState {
     return initialSession
   }
   const stepIndex = Math.min(Math.max(0, Math.floor(value.stepIndex)), STEPS.length - 1)
-  return { version: 1, stepIndex, answers: sanitizeAnswers(value.answers), finished: value.finished === true }
+  const revived: SessionState = { version: 1, stepIndex, answers: sanitizeAnswers(value.answers), finished: value.finished === true }
+  if (typeof value.boardId === 'string' && /^[A-Za-z0-9-]{1,64}$/.test(value.boardId)) revived.boardId = value.boardId
+  if (value.plan !== undefined) revived.plan = value.plan
+  return revived
 }
