@@ -25,7 +25,7 @@ describe('saving and accounts', () => {
     expect(await screen.findByText('Saved on this device.')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Your boards' }))
     expect(await screen.findByRole('button', { name: 'Open Split Rock Lighthouse' })).toBeInTheDocument()
-    expect(screen.getByText(/Accounts are not switched on here yet/)).toBeInTheDocument()
+    expect(screen.getByText(/Your boards are saved on this device/)).toBeInTheDocument()
   })
 
   it('asks before deleting, then deletes', async () => {

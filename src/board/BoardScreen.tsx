@@ -76,6 +76,13 @@ export function BoardScreen({ answers, onChange, onEdit, onShare, onPlan, childr
       </div>
 
       <div className="board-body">
+        {answers.motif?.description.trim() ? (
+          <p className="board-story">
+            <span className="board-eyebrow">Built around</span>
+            <span className="board-story-text">“{answers.motif.description.trim()}”</span>
+          </p>
+        ) : null}
+
         <div className="board-palette" role="img" aria-label={`Palette: ${board.palette.map((s) => s.name).join(', ')}`}>
           {board.palette.map((s) => (
             <span key={s.hex + s.name} style={{ background: s.hex }} />

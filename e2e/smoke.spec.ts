@@ -18,7 +18,7 @@ test('a couple designs a board, shares it, and starts planning', async ({ page }
   await noSeriousA11yIssues(page)
 
   await tap(page, 'Start your board')
-  await tap(page, 'A ring')
+  await tap(page, 'A ring or an heirloom')
   await next(page)
   await page.getByLabel('In a few words').fill('Opal, white at the center, wrapped in black')
   await next(page)

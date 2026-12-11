@@ -33,16 +33,24 @@ a { color: var(--accent); }
 .progress { height: 3px; background: var(--line-soft); border-radius: 2px; }
 .progress > span { display: block; height: 3px; background: var(--black-diamond); border-radius: 2px; transition: width .2s ease; }
 
-/* Board strip */
-.strip { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 14px; padding: 12px 14px; }
-.strip-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--slate); margin-bottom: 8px; }
-.strip-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-.strip-tile { display: flex; flex-direction: column; gap: 4px; align-items: stretch; text-align: center; }
-.tile { height: 54px; border-radius: 8px; border: 1px dashed #9aa6ad; display: block; overflow: hidden; }
-.tile-filled { border: 0; background: var(--black-diamond); transition: background .3s ease; }
-.tile-palette { display: flex; flex-direction: column; height: 100%; }
-.tile-palette > span { flex: 1; }
-.tile-label { font-size: 11px; color: var(--slate); }
+/* The live picture at the top of every session step. */
+.live { position: relative; height: 190px; border-radius: 18px; overflow: hidden; background: #15191d; color: #f6f5f2; flex-shrink: 0; }
+.live-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.live-img-new { animation: live-in .6s ease both; }
+@keyframes live-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .live-img-new { animation-duration: .01s; } }
+.live::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.35), transparent 30%, transparent 45%, rgba(0,0,0,.6)); pointer-events: none; }
+.live-top, .live-bottom { position: absolute; left: 16px; right: 16px; z-index: 1; }
+.live-top { top: 12px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-bottom { bottom: 12px; display: grid; gap: 4px; }
+.live-story { margin: 0; max-width: 100%; text-shadow: 0 1px 8px rgba(0,0,0,.5); font: italic 500 20px/1.15 var(--serif); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.live-story-quiet { opacity: .85; }
+.live-words { margin: 0; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
+.live-progress { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.live-pips { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
+.live-status { font-size: 12px; opacity: .9; white-space: nowrap; }
+.live-pip { width: 22px; height: 6px; border-radius: 3px; background: rgba(246,245,242,.3); }
+.live-pip-on { box-shadow: 0 0 0 1px rgba(246,245,242,.7); }
 
 /* Chips and fields */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -115,6 +123,8 @@ select.input { appearance: auto; }
 .board-hero img { display: block; width: 100%; height: auto; }
 .board-hero-text { padding: 16px 24px 0; }
 .board-eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.board-story { margin: 0; display: grid; gap: 4px; text-align: center; }
+.board-story-text { font: italic 500 22px/1.25 var(--serif); }
 .board-title { margin: 2px 0 0; font: 600 40px/1 var(--serif); }
 .board-body { max-width: 480px; margin: 0 auto; padding: 16px 24px 32px; display: flex; flex-direction: column; gap: 16px; }
 .board-palette { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; height: 28px; }

@@ -86,7 +86,7 @@ export function ElementScreen({ plan, answers, id, apply, onBack, now: fixedNow 
       <Section title="Dates">
         {wedding && decide && order ? (
           <>
-            {next ? <p className={next.soon || next.late ? 'warn' : undefined}>{describeNext(next)}</p> : <p>Nothing due. Nice.</p>}
+            {next ? <p className={next.soon ? 'warn' : undefined}>{describeNext(next)}</p> : <p>Nothing due. Nice.</p>}
             {next?.late ? <p className="small">{el.rush}</p> : null}
             <div className="row">
               <div className="field grow">

@@ -72,13 +72,79 @@ export interface Step {
 }
 
 export const MOTIF_KINDS: readonly Option<MotifKind>[] = [
-  { value: 'ring', label: 'A ring' },
-  { value: 'place', label: 'A place' },
-  { value: 'song', label: 'A song' },
-  { value: 'date', label: 'A date' },
-  { value: 'words', label: 'Words we say' },
-  { value: 'how-we-met', label: 'How we met' },
+  { value: 'song', label: 'The song we slow-dance to' },
+  { value: 'place', label: 'A place that feels like ours' },
+  { value: 'how-we-met', label: 'The way we met' },
+  { value: 'ring', label: 'A ring or an heirloom' },
+  { value: 'words', label: 'Something we always say' },
+  { value: 'date', label: 'A date we keep' },
 ]
+
+/** The follow-up to each kind of story: its own question, and an example that fits it. */
+export const MOTIF_PROMPTS: Readonly<Record<MotifKind, { title: string; help: string; example: string }>> = {
+  song: {
+    title: 'Which song, and where were you?',
+    help: 'The song, and the moment it became yours.',
+    example: 'Harvest Moon, in our first kitchen',
+  },
+  place: {
+    title: 'Where is it, and what is it like there?',
+    help: 'The light, the weather, what you do there.',
+    example: 'The lake cabin, fog in October',
+  },
+  'how-we-met': {
+    title: 'How did it start?',
+    help: 'Where you were and what you remember first.',
+    example: 'A rained-out ferry, one umbrella',
+  },
+  ring: {
+    title: 'Describe it',
+    help: 'The colours, the stone, where it came from.',
+    example: "Grandma's gold band, worn soft",
+  },
+  words: {
+    title: 'What do you always say?',
+    help: 'The line, and what it means to you two.',
+    example: '"Go on, then." Before every trip',
+  },
+  date: {
+    title: 'Which date, and what happened?',
+    help: 'The day, the season, what it felt like.',
+    example: 'June 3rd, when the power went out',
+  },
+}
+
+/** Example closing lines, picked by the first word the couple chose for themselves. */
+const LINE_EXAMPLES: Readonly<Record<string, string>> = {
+  fearless: 'Wherever this goes, we go first.',
+  tender: 'Home was always the two of us.',
+  wild: 'No map. Just us.',
+  quiet: 'All we needed was this.',
+  playful: 'Still laughing. Still dancing.',
+  classic: 'Then, now, always.',
+  moody: 'Let it storm. We were built for weather.',
+  bright: 'Every day a little more light.',
+  free: 'Come as you are.',
+  elegant: 'Simply, completely, us.',
+  earthy: 'Rooted, and still growing.',
+  romantic: 'It was always you.',
+}
+
+/** A step's title and help, shaped by what the couple has already said. */
+export function stepCopy(step: Step, answers: Answers): { title: string; help?: string } {
+  if (step.id === 'motif-text' && answers.motif) {
+    const prompt = MOTIF_PROMPTS[answers.motif.kind]
+    return { title: prompt.title, help: prompt.help }
+  }
+  return { title: step.title, help: step.help }
+}
+
+/** The greyed example in a text step: always one that fits this couple's own answers. */
+export function textExample(step: Step, answers: Answers): string {
+  if (step.id === 'motif-text') return MOTIF_PROMPTS[answers.motif?.kind ?? 'song'].example
+  const first = answers.words?.[0]
+  return (first && LINE_EXAMPLES[first]) || 'Here we go, together.'
+}
 
 export const WORDS: readonly Option[] = [
   { value: 'fearless', label: 'Fearless' },
@@ -167,8 +233,8 @@ export const STEPS: readonly Step[] = [
     kind: 'single',
     field: 'motifKind',
     options: MOTIF_KINDS,
-    title: 'What already means something to you both?',
-    help: "Start with what's true. The style grows from there.",
+    title: 'Start with one thing only you two would understand',
+    help: 'Your whole world grows from it: colours, place, the day.',
   },
   {
     id: 'motif-text',

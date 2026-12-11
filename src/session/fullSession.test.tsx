@@ -18,7 +18,7 @@ const title = () => screen.getByRole('heading', { level: 1 }).textContent
 describe('the whole design session', () => {
   it('can be completed start to finish with the scripted engine', () => {
     render(<Harness />)
-    tap('A ring')
+    tap('A ring or an heirloom')
     next()
     fireEvent.change(screen.getByLabelText('In a few words'), { target: { value: 'Opal, white at the center, wrapped in black' } })
     next()

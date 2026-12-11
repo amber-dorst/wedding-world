@@ -98,3 +98,10 @@ Each entry: the decision, why, and whether the founder has confirmed it.
 ## Going live
 
 58. **Hosting: GitHub Pages**, founder decision (Dec 2026). Free, no new account, deploys on every push to `main` (`.github/workflows/pages.yml`, after the tests pass). The build takes `BASE_PATH=/wedding-world/`; everywhere else the app serves from the root. Share cards print the real address. Boards save on the device until Supabase is set up.
+
+## After the audit: make it listen
+
+59. **The session answers what the couple said.** The first question asks for "one thing only you two would understand", with story-shaped chips ("The song we slow-dance to"). The next step asks a question for that kind of story, with an example that fits it, labelled "For example". No couple sees another couple's real story. The closing-line example follows the first word they chose. The board opens with "Built around" and their own words. *Default.* Audit: https://claude.ai/artifact/Vra9DkxSCMA6bLKsQL8kUo
+60. **A live picture at the top of every step** replaces the strip of tiles. It redraws in their colours and place as they answer, with their story under it and "N of 6 on your board". *Default.*
+61. **A missed "book by" date is not an alarm.** It reads "Do this now. The usual time was ..." in normal text. Only dates in the next 30 days are highlighted. *Default.*
+62. **No unfinished plumbing on screen.** Until accounts are switched on, the account card says where boards live (this device, plus share links) instead of "not switched on". *Default.*

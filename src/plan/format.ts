@@ -14,7 +14,7 @@ export function formatMoney(n: number): string {
 
 export function describeNext(next: NextDate): string {
   const what = next.kind === 'decide' ? 'Decide by' : 'Book by'
-  if (next.late) return `${what} ${formatDate(next.date)}: that has passed`
+  if (next.late) return `Do this now. The usual time was ${formatDate(next.date)}`
   if (next.days === 0) return `${what} today`
   if (next.soon) return `${what} ${formatDate(next.date)}, in ${next.days} day${next.days === 1 ? '' : 's'}`
   return `${what} ${formatDate(next.date)}`

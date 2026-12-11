@@ -1,9 +1,9 @@
 import type { Dispatch, ReactNode } from 'react'
 import { buildBoard } from '../domain/board'
-import { CHAPTERS, STEPS, chapterIndex, isStepDone, type Step } from '../domain/session'
+import { CHAPTERS, STEPS, chapterIndex, isStepDone, stepCopy, type Step } from '../domain/session'
 import type { SessionAction, SessionState } from '../domain/sessionState'
 import type { Answers } from '../domain/types'
-import { BoardStrip } from '../ui/BoardStrip'
+import { LiveBoard } from '../ui/LiveBoard'
 import { ChoiceStep } from './ChoiceStep'
 import { TextStep } from './TextStep'
 
@@ -37,6 +37,7 @@ export function SessionScreen({ state, dispatch, renderers = {}, onExit }: Props
   else if (step.kind === 'text') body = <TextStep {...props} />
   else body = renderers[step.kind]?.(props) ?? <p className="muted">This part of the session is on its way.</p>
 
+  const copy = stepCopy(step, state.answers)
   return (
     <main className="screen">
       <div className="topline">
@@ -57,9 +58,9 @@ export function SessionScreen({ state, dispatch, renderers = {}, onExit }: Props
       >
         <span style={{ width: `${((state.stepIndex + 1) / STEPS.length) * 100}%` }} />
       </div>
-      <BoardStrip board={board} />
-      <h1 className="step-title">{step.title}</h1>
-      {step.help ? <p className="muted">{step.help}</p> : null}
+      <LiveBoard answers={state.answers} board={board} />
+      <h1 className="step-title">{copy.title}</h1>
+      {copy.help ? <p className="muted">{copy.help}</p> : null}
       {body}
       <div className="spacer" />
       <nav className="nav" aria-label="Session">

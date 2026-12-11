@@ -7,7 +7,8 @@ import type { LandscapeId, Swatch } from '../domain/types'
  */
 
 export interface SceneOptions {
-  landscape: LandscapeId
+  /** Without a landscape, a plain horizon with the sun on it: the world before it has a place. */
+  landscape?: LandscapeId
   palette: readonly Swatch[]
   width: number
   height: number
@@ -45,10 +46,14 @@ function esc(value: string): string {
   return value.replace(/[^#0-9a-fA-F]/g, '')
 }
 
-function landmark(landscape: LandscapeId, t: Tones, w: number, h: number): string {
+function landmark(landscape: LandscapeId | undefined, t: Tones, w: number, h: number): string {
   const horizon = h * 0.62
   const cx = w / 2
   switch (landscape) {
+    case undefined:
+      return `<circle cx="${w * 0.76}" cy="${horizon}" r="${h * 0.2}" fill="${t.accent}"/>
+<rect y="${horizon}" width="${w}" height="${h - horizon}" fill="${t.ground}"/>
+<rect y="${horizon}" width="${w}" height="${h * 0.012}" fill="${t.light}"/>`
     case 'cliffs-water':
       return `<rect y="${horizon}" width="${w}" height="${h - horizon}" fill="${t.far}"/>
 <path d="M${cx - w * 0.22} ${h} L${cx - w * 0.16} ${horizon - h * 0.04} L${cx + w * 0.1} ${horizon - h * 0.07} L${cx + w * 0.2} ${h} Z" fill="${t.ground}"/>

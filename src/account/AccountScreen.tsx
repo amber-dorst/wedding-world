@@ -118,7 +118,7 @@ export function AccountScreen({ store, auth, currentId, onOpen, onNew, onBack }:
 
       <section className="card stack" aria-labelledby="acct-title">
         <h2 id="acct-title" className="h2">
-          {account ? 'Your account' : 'Keep boards in an account'}
+          {account ? 'Your account' : auth ? 'Keep boards in an account' : 'Where your boards live'}
         </h2>
         {account === undefined ? (
           <p className="small">Checking...</p>
@@ -135,7 +135,7 @@ export function AccountScreen({ store, auth, currentId, onOpen, onNew, onBack }:
             </button>
           </form>
         ) : (
-          <p className="small">Accounts are not switched on here yet, so boards stay on this device.</p>
+          <p className="small">Your boards are saved on this device. Share a board to keep its link anywhere.</p>
         )}
       </section>
 

@@ -1,5 +1,6 @@
 import type { Answers } from '../domain/types'
 import type { Step } from '../domain/session'
+import { textExample } from '../domain/session'
 
 interface Props {
   step: Step
@@ -20,7 +21,7 @@ export function TextStep({ step, answers, onChange }: Props) {
         className={isMotif ? 'input' : 'input input-serif'}
         value={value}
         maxLength={isMotif ? 140 : 90}
-        placeholder={isMotif ? 'Opal, white at the center, wrapped in black' : 'Let it storm. We were built for weather.'}
+        placeholder={`For example: ${textExample(step, answers)}`}
         onChange={(e) =>
           onChange(
             isMotif

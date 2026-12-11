@@ -112,7 +112,7 @@ export function PlanScreen({ plan, answers, apply, view, onView, onOpen, onBack,
                   <button type="button" className={`element element-${el.status}`} onClick={() => onOpen(el.id)}>
                     <span className="element-status">{STATUS_LABEL[el.status]}</span>
                     <strong className="element-title">{el.title}</strong>
-                    {next ? <span className={next.soon || next.late ? 'element-date element-date-soon' : 'element-date'}>{describeNext(next)}</span> : null}
+                    {next ? <span className={next.soon ? 'element-date element-date-soon' : 'element-date'}>{describeNext(next)}</span> : null}
                   </button>
                 </li>
               )
