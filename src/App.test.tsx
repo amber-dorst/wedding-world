@@ -12,7 +12,7 @@ describe('App', () => {
 
   it('shows the headline and starts the session', async () => {
     render(<App />)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Design your wedding')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('See your wedding before you plan it')
     fireEvent.click(screen.getByRole('button', { name: 'Start your board' }))
     expect(await screen.findByText(/Chapter 1 of 7/)).toBeInTheDocument()
   })

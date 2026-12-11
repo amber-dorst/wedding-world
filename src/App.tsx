@@ -1,3 +1,4 @@
+import { Landing } from './landing/Landing'
 import { track } from './analytics/analytics'
 import { useEffect, useState } from 'react'
 import { AccountScreen } from './account/AccountScreen'
@@ -147,11 +148,7 @@ export default function App({ backend: given }: Props) {
   }
 
   return (
-    <main className="screen">
-      <p className="eyebrow">Wedding Worlds</p>
-      <h1 className="display">Design your wedding, then carry it to the day.</h1>
-      <p className="muted">Start with what already means something to you both. Your board builds as you answer.</p>
-      <div className="spacer" />
+    <Landing>
       {state.finished ? (
         <button type="button" className="btn btn-primary" onClick={() => navigate('board')}>
           Open your board
@@ -182,6 +179,6 @@ export default function App({ backend: given }: Props) {
       <button type="button" className="btn-link" onClick={() => navigate('account')}>
         Your boards and account
       </button>
-    </main>
+    </Landing>
   )
 }

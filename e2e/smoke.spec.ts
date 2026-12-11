@@ -14,7 +14,7 @@ test('a couple designs a board, shares it, and starts planning', async ({ page }
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(String(e)))
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Design your wedding')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('See your wedding before you plan it')
   await noSeriousA11yIssues(page)
 
   await tap(page, 'Start your board')
