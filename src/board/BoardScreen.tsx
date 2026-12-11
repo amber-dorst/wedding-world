@@ -63,7 +63,7 @@ export function BoardScreen({ answers, onChange, onEdit, onShare, onPlan, childr
       <div className="board-hero">
         <img
           src={sceneImage(landscape, board.palette)}
-          style={{ objectPosition: sceneFocus(landscape) }}
+          style={{ objectPosition: sceneFocus(landscape, board.palette) }}
           alt={`Illustration of ${place.note.toLowerCase()}, in your colours`}
           width={1016}
           height={334}

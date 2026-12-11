@@ -43,7 +43,7 @@ export function LiveBoard({ answers, board }: { answers: Answers; board: Board }
   const palette = livePalette(answers, board)
   const landscape = liveLandscape(answers)
   const src = sceneImage(landscape, palette)
-  const focus = { objectPosition: sceneFocus(landscape) }
+  const focus = { objectPosition: sceneFocus(landscape, palette) }
   // A wash of their own colours over the painting, so it shifts as they choose.
   const tones = tonesFrom(palette)
   const wash = { background: `linear-gradient(${tones.accent}, ${tones.sky} 55%, ${tones.ground})` }

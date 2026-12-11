@@ -6,9 +6,11 @@ import { getWorld } from '../domain/worlds'
 /** Example boards: what a couple gets, shown before they give us anything. */
 const EXAMPLES: readonly { world: WorldId; landscape: LandscapeId; place: string; story: string }[] = [
   { world: 'storm-lighthouse', landscape: 'cliffs-water', place: 'Portland Head Light, September', story: 'Coffee on the porch through every storm' },
-  { world: 'desert-moon', landscape: 'desert', place: 'Joshua Tree, October', story: 'The road trip where we got gloriously lost' },
+  { world: 'city-after-dark', landscape: 'city', place: 'A Chicago rooftop, December', story: 'Our first apartment, eleven floors up' },
   { world: 'garden-romance', landscape: 'garden', place: 'Chicago Botanic Garden, June', story: 'Grandma’s peonies and an old family ring' },
-  { world: 'golden-coast', landscape: 'beach', place: 'Siesta Key, April', story: 'Our first trip together: sand in everything' },
+  { world: 'desert-moon', landscape: 'desert', place: 'Joshua Tree, October', story: 'The road trip where we got gloriously lost' },
+  { world: 'forest-witch', landscape: 'woods', place: 'Great Smoky Mountains, October', story: 'Every first date was a hike' },
+  { world: 'candlelit-cathedral', landscape: 'chapel', place: 'A candlelit chapel, February', story: 'The hymn we both still know by heart' },
 ]
 
 const STEPS = [
@@ -37,7 +39,7 @@ export function Landing({ children }: { children: ReactNode }) {
       <p className="wordmark">Wedding Worlds</p>
       <section className="landing-hero" aria-label="An example board">
         {EXAMPLES.map((e, i) => (
-          <img key={e.world} className={i === shown ? 'landing-hero-img landing-hero-on' : 'landing-hero-img'} src={picture(i)} style={{ objectPosition: sceneFocus(e.landscape) }} alt="" aria-hidden="true" />
+          <img key={e.world} className={i === shown ? 'landing-hero-img landing-hero-on' : 'landing-hero-img'} src={picture(i)} style={{ objectPosition: sceneFocus(e.landscape, getWorld(e.world).palette) }} alt="" aria-hidden="true" />
         ))}
         <div className="landing-hero-text" aria-live="off">
           <span className="landing-hero-world">{world.name}</span>

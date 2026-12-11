@@ -16,8 +16,8 @@ const PAINTED_IN: Readonly<Record<SceneKey, readonly [WorldId, WorldId]>> = {
   'cliffs-water': ['storm-lighthouse', 'garden-romance'],
   woods: ['forest-witch', 'golden-coast'],
   desert: ['desert-moon', 'candlelit-cathedral'],
-  city: ['garden-romance', 'storm-lighthouse'],
-  garden: ['golden-coast', 'forest-witch'],
+  city: ['city-after-dark', 'garden-romance'],
+  garden: ['forest-witch', 'garden-romance'],
   ballroom: ['candlelit-cathedral', 'desert-moon'],
   beach: ['storm-lighthouse', 'garden-romance'],
   chapel: ['forest-witch', 'golden-coast'],
@@ -42,18 +42,35 @@ export function paletteDistance(ours: readonly Swatch[], theirs: readonly Swatch
   return total / ours.length
 }
 
+function variantFor(key: SceneKey, palette: readonly Swatch[]): 'a' | 'b' {
+  const [a, b] = PAINTED_IN[key]
+  return paletteDistance(palette, getWorld(b).palette) < paletteDistance(palette, getWorld(a).palette) ? 'b' : 'a'
+}
+
 /** The painting for a place in the couple's colours. Without a place: the sun on the horizon. */
 export function sceneImage(landscape: LandscapeId | undefined, palette: readonly Swatch[]): string {
   const key: SceneKey = landscape ?? 'horizon'
-  const [a, b] = PAINTED_IN[key]
-  const variant = paletteDistance(palette, getWorld(b).palette) < paletteDistance(palette, getWorld(a).palette) ? 'b' : 'a'
-  return files[`./scenes/${key}-${variant}.webp`]
+  return files[`./scenes/${key}-${variantFor(key, palette)}.webp`]
 }
 
-/** Where each painting's subject sits across its width, so a tall crop keeps it in view. */
-export function sceneFocus(landscape: LandscapeId | undefined): string {
-  const x: Partial<Record<SceneKey, number>> = { 'cliffs-water': 64, desert: 40, horizon: 62, garden: 42, chapel: 50 }
-  return `${x[landscape ?? 'horizon'] ?? 50}% 50%`
+/** Where each painting's subject sits across its width (percent), so a tall crop keeps it in view. */
+const FOCUS: Readonly<Record<string, number>> = {
+  'cliffs-water-a': 66,
+  'cliffs-water-b': 64,
+  'desert-a': 55,
+  'desert-b': 40,
+  'city-a': 58,
+  'garden-a': 42,
+  'garden-b': 62,
+  'woods-a': 50,
+  'chapel-a': 50,
+  'horizon-a': 62,
+  'horizon-b': 62,
+}
+
+export function sceneFocus(landscape: LandscapeId | undefined, palette: readonly Swatch[]): string {
+  const key: SceneKey = landscape ?? 'horizon'
+  return `${FOCUS[`${key}-${variantFor(key, palette)}`] ?? 50}% 50%`
 }
 
 /** Every painting, for preloading. */
