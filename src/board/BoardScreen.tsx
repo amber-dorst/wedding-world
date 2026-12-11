@@ -61,13 +61,14 @@ export function BoardScreen({ answers, onChange, onEdit, onShare, onPlan, childr
     <main className="board" style={theme}>
       <div className="board-hero">
         <img
-          src={svgDataUrl(sceneSvg({ landscape, palette: board.palette, width: 480, height: 300 }))}
+          src={svgDataUrl(sceneSvg({ landscape, palette: board.palette, width: 720, height: 900, blossoms: true }))}
           alt={`Illustration of ${place.note.toLowerCase()}, in your colours`}
-          width={480}
-          height={300}
+          width={720}
+          height={900}
         />
         <div className="board-hero-text">
-          <span className="board-eyebrow">{world.name}, {onChange ? 'your' : 'their'} way</span>
+          <span className="board-eyebrow">{onChange ? 'Your' : 'Their'} wedding world is</span>
+          <span className="board-world">{world.name}</span>
           <h1 className="board-title">
             {place.name}
             {month ? `, ${formatMonth(month).split(' ')[0]}` : ''}

@@ -17,9 +17,9 @@ const STEPS = [
   ['Get the place, the cost and the plan', 'Real places, honest price ranges, and your day timed to the light.'],
 ] as const
 
-function picture(i: number, width: number, height: number): string {
+function picture(i: number, width: number, height: number, blossoms = false): string {
   const ex = EXAMPLES[i]
-  return svgDataUrl(sceneSvg({ landscape: ex.landscape, palette: getWorld(ex.world).palette, width, height }))
+  return svgDataUrl(sceneSvg({ landscape: ex.landscape, palette: getWorld(ex.world).palette, width, height, blossoms }))
 }
 
 export function Landing({ children }: { children: ReactNode }) {
@@ -34,9 +34,10 @@ export function Landing({ children }: { children: ReactNode }) {
 
   return (
     <main className="screen landing">
+      <p className="wordmark">Wedding Worlds</p>
       <section className="landing-hero" aria-label="An example board">
         {EXAMPLES.map((e, i) => (
-          <img key={e.world} className={i === shown ? 'landing-hero-img landing-hero-on' : 'landing-hero-img'} src={picture(i, 720, 480)} alt="" aria-hidden="true" />
+          <img key={e.world} className={i === shown ? 'landing-hero-img landing-hero-on' : 'landing-hero-img'} src={picture(i, 720, 760, true)} alt="" aria-hidden="true" />
         ))}
         <div className="landing-hero-text" aria-live="off">
           <span className="landing-hero-world">{world.name}</span>
@@ -50,16 +51,14 @@ export function Landing({ children }: { children: ReactNode }) {
         </div>
       </section>
 
-      <p className="eyebrow">Wedding Worlds</p>
-      <h1 className="display">See your wedding before you plan it.</h1>
+      <h1 className="display landing-title">See your wedding before you plan it.</h1>
       <p className="muted">Tell us one thing that’s yours. Watch a whole wedding grow from it: colours, a real place, the look, honest costs and a plan for the day.</p>
+      <div className="landing-actions">{children}</div>
       <ul className="landing-promises" aria-label="Before you start">
         <li>About 6 minutes</li>
         <li>Free</li>
         <li>No sign-up</li>
       </ul>
-
-      <div className="landing-actions">{children}</div>
 
       <section className="landing-section" aria-labelledby="how-title">
         <h2 id="how-title" className="h2">
