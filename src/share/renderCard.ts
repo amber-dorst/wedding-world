@@ -1,4 +1,3 @@
-import { svgDataUrl } from '../art/scene'
 import type { Card, CardOp } from '../art/cards'
 
 /** Draws a card onto a canvas with the app's web fonts and returns a PNG blob. Browser only. */
@@ -49,7 +48,12 @@ async function drawOp(ctx: CanvasRenderingContext2D, op: CardOp) {
       ctx.stroke()
     }
   } else if (op.op === 'image') {
-    ctx.drawImage(await loadImage(svgDataUrl(op.svg)), op.x, op.y, op.w, op.h)
+    // Cover: fill the box, cropping the painting's sides or top as needed.
+    const img = await loadImage(op.src)
+    const scale = Math.max(op.w / img.naturalWidth, op.h / img.naturalHeight)
+    const sw = op.w / scale
+    const sh = op.h / scale
+    ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, op.x, op.y, op.w, op.h)
   } else {
     ctx.font = `${op.italic ? 'italic ' : ''}${op.weight ?? 400} ${op.size}px ${FAMILIES[op.family]}`
     ctx.fillStyle = op.color

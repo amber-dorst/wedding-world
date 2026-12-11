@@ -41,8 +41,9 @@ describe('SessionScreen', () => {
   })
 
   it('shows a live picture of their world that changes as they answer', () => {
-    render(<Harness />)
-    const picture = () => screen.getByRole('img', { name: /Your world so far/ }).getAttribute('src')
+    const { container } = render(<Harness />)
+    expect(screen.getByRole('img', { name: /Your world so far/ })).toHaveAttribute('src', expect.stringMatching(/horizon-[ab]/))
+    const picture = () => container.querySelector('.live-wash')?.getAttribute('style')
     const first = picture()
     fireEvent.click(screen.getByRole('button', { name: 'A ring or an heirloom' }))
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))

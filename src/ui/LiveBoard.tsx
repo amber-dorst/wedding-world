@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { sceneSvg, svgDataUrl } from '../art/scene'
+import { tonesFrom } from '../art/scene'
+import { sceneFocus, sceneImage } from '../art/sceneImages'
 import { suggestPalette } from '../domain/engine'
 import { getPlace } from '../domain/places'
 import type { Answers, Board, Swatch, TileId } from '../domain/types'
@@ -40,7 +41,12 @@ function liveLandscape(answers: Answers) {
 /** A live picture of the couple's world at the top of every step, painted from their answers so far. */
 export function LiveBoard({ answers, board }: { answers: Answers; board: Board }) {
   const palette = livePalette(answers, board)
-  const src = svgDataUrl(sceneSvg({ landscape: liveLandscape(answers), palette, width: 720, height: 360 }))
+  const landscape = liveLandscape(answers)
+  const src = sceneImage(landscape, palette)
+  const focus = { objectPosition: sceneFocus(landscape) }
+  // A wash of their own colours over the painting, so it shifts as they choose.
+  const tones = tonesFrom(palette)
+  const wash = { background: `linear-gradient(${tones.accent}, ${tones.sky} 55%, ${tones.ground})` }
   // The previous picture stays underneath while the new one fades in.
   const [previous, setPrevious] = useState(src)
   const status = `${board.filledCount} of 6`
@@ -50,8 +56,9 @@ export function LiveBoard({ answers, board }: { answers: Answers; board: Board }
 
   return (
     <section className="live" aria-label="Your board so far">
-      <img className="live-img" src={previous} alt="" aria-hidden="true" />
-      <img key={src} className="live-img live-img-new" src={src} alt="Your world so far" onAnimationEnd={() => setPrevious(src)} />
+      <img className="live-img" src={previous} style={focus} alt="" aria-hidden="true" />
+      <img key={src} className="live-img live-img-new" src={src} style={focus} alt="Your world so far" onAnimationEnd={() => setPrevious(src)} />
+      <div className="live-wash" style={wash} aria-hidden="true" />
       <div className="live-top">{world ?? 'Your world'}</div>
       <div className="live-bottom">
         {story ? <p className="live-story">“{story}”</p> : <p className="live-story live-story-quiet">It starts with you two.</p>}

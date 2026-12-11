@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { sceneSvg, svgDataUrl } from '../art/scene'
+import { sceneFocus, sceneImage } from '../art/sceneImages'
 import type { LandscapeId, WorldId } from '../domain/types'
 import { getWorld } from '../domain/worlds'
 
@@ -17,9 +17,9 @@ const STEPS = [
   ['Get the place, the cost and the plan', 'Real places, honest price ranges, and your day timed to the light.'],
 ] as const
 
-function picture(i: number, width: number, height: number, blossoms = false): string {
+function picture(i: number): string {
   const ex = EXAMPLES[i]
-  return svgDataUrl(sceneSvg({ landscape: ex.landscape, palette: getWorld(ex.world).palette, width, height, blossoms }))
+  return sceneImage(ex.landscape, getWorld(ex.world).palette)
 }
 
 export function Landing({ children }: { children: ReactNode }) {
@@ -37,7 +37,7 @@ export function Landing({ children }: { children: ReactNode }) {
       <p className="wordmark">Wedding Worlds</p>
       <section className="landing-hero" aria-label="An example board">
         {EXAMPLES.map((e, i) => (
-          <img key={e.world} className={i === shown ? 'landing-hero-img landing-hero-on' : 'landing-hero-img'} src={picture(i, 720, 760, true)} alt="" aria-hidden="true" />
+          <img key={e.world} className={i === shown ? 'landing-hero-img landing-hero-on' : 'landing-hero-img'} src={picture(i)} style={{ objectPosition: sceneFocus(e.landscape) }} alt="" aria-hidden="true" />
         ))}
         <div className="landing-hero-text" aria-live="off">
           <span className="landing-hero-world">{world.name}</span>
@@ -83,7 +83,7 @@ export function Landing({ children }: { children: ReactNode }) {
             const w = getWorld(e.world)
             return (
               <li key={e.world} className="landing-world">
-                <img src={picture(i, 360, 220)} alt="" width={360} height={220} />
+                <img src={picture(i)} alt="" width={1016} height={334} />
                 <strong>{w.name}</strong>
                 <span className="small">{e.place}</span>
                 <span className="landing-world-line">{w.closingLine}</span>

@@ -7,7 +7,8 @@ import { DEFAULT_SHARE, type ShareOptions, shareableAnswers } from '../domain/sh
 import { describeLook } from '../domain/tensions'
 import type { Answers } from '../domain/types'
 import { getWorld } from '../domain/worlds'
-import { sceneSvg, tonesFrom } from './scene'
+import { tonesFrom } from './scene'
+import { sceneImage } from './sceneImages'
 
 /**
  * Share cards as a list of drawing operations. Pure, so layout is unit-tested; a thin canvas
@@ -25,7 +26,7 @@ export const CARD_SIZES: Record<CardKind, { width: number; height: number; label
 
 export type CardOp =
   | { op: 'rect'; x: number; y: number; w: number; h: number; fill: string; radius?: number; stroke?: string }
-  | { op: 'image'; svg: string; x: number; y: number; w: number; h: number }
+  | { op: 'image'; src: string; x: number; y: number; w: number; h: number }
   | {
       op: 'text'
       text: string
@@ -69,7 +70,7 @@ export function buildCard(kind: CardKind, source: Answers, options: ShareOptions
   const pad = Math.round(W * 0.075)
   const inner = W - pad * 2
 
-  const scene = (y: number, h: number) => ops.push({ op: 'image', svg: sceneSvg({ landscape, palette: board.palette, width: W, height: h }), x: 0, y, w: W, h })
+  const scene = (y: number, h: number) => ops.push({ op: 'image', src: sceneImage(landscape, board.palette), x: 0, y, w: W, h })
   // Each swatch gets a hairline so a colour that matches the background still reads as a swatch.
   const strip = (y: number, h: number, line: string) => {
     const gap = 8

@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { sceneSvg, svgDataUrl, tonesFrom } from '../art/scene'
+import { sceneFocus, sceneImage } from '../art/sceneImages'
+import { tonesFrom } from '../art/scene'
 import { buildBoard } from '../domain/board'
 import { textOn } from '../domain/colour'
 import { planDay } from '../domain/dayplan'
@@ -61,10 +62,11 @@ export function BoardScreen({ answers, onChange, onEdit, onShare, onPlan, childr
     <main className="board" style={theme}>
       <div className="board-hero">
         <img
-          src={svgDataUrl(sceneSvg({ landscape, palette: board.palette, width: 720, height: 900, blossoms: true }))}
+          src={sceneImage(landscape, board.palette)}
+          style={{ objectPosition: sceneFocus(landscape) }}
           alt={`Illustration of ${place.note.toLowerCase()}, in your colours`}
-          width={720}
-          height={900}
+          width={1016}
+          height={334}
         />
         <div className="board-hero-text">
           <span className="board-eyebrow">{onChange ? 'Your' : 'Their'} wedding world is</span>
